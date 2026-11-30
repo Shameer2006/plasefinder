@@ -446,7 +446,7 @@ export default function ResultScreen() {
   }
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', overflowY: 'auto', fontFamily: '"Outfit", system-ui, -apple-system, sans-serif' }}>
+    <div className="result-screen-shell" style={{ position: 'relative', minHeight: '100dvh', overflowY: 'auto', fontFamily: '"Outfit", system-ui, -apple-system, sans-serif' }}>
       <style>{`
         @keyframes score-bounce { 0% { transform: scale(1); } 40% { transform: scale(1.15); } 70% { transform: scale(0.97); } 100% { transform: scale(1); } }
         @keyframes particle-burst { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }

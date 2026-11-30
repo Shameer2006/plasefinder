@@ -133,7 +133,7 @@ export default function HomeEducationalSection() {
           marginBottom: 'clamp(4.5rem, 8vw, 7rem)',
         }}>
           {/* Left Column: Typography & Action Buttons */}
-          <div style={{ flex: '1 1 520px', maxWidth: '680px' }}>
+          <div style={{ flex: '1 1 min(520px, 100%)', maxWidth: '680px', minWidth: 0 }}>
             <div style={{
               display: 'inline-flex',
               alignItems: 'center',
@@ -172,7 +172,7 @@ export default function HomeEducationalSection() {
               margin: '0 0 2.5rem',
               maxWidth: '620px',
             }}>
-              LostStreet drops you into 780,000+ real-world panoramas across 195+ nations. Differentiate countries by analyzing utility poles, road markings, camera generations, language scripts, and solar direction.
+              LostStreet drops you into 780,000+ real-world panoramas across 195+ nations. Differentiate countries by analyzing utility poles, road markings, camera generations, language scripts, and solar direction — or jump into our free <Link href="/flag-guesser" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>Flag Guesser</Link>, <Link href="/outline-guesser" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>Country Outline Quiz</Link>, and <Link href="/guides/best-free-geoguessr-alternatives" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>free GeoGuessr alternative guide</Link>.
             </p>
 
             {/* Pill Action Buttons */}
@@ -246,8 +246,9 @@ export default function HomeEducationalSection() {
 
           {/* Right Column: Cheerful Mascot with Editorial Backdrop */}
           <div style={{
-            flex: '1 1 360px',
+            flex: '1 1 min(360px, 100%)',
             maxWidth: '460px',
+            minWidth: 0,
             display: 'flex',
             justifyContent: 'center',
             alignItems: 'center',
@@ -258,8 +259,8 @@ export default function HomeEducationalSection() {
               aria-hidden="true"
               style={{
                 position: 'absolute',
-                width: '380px',
-                height: '380px',
+                width: 'min(380px, 85vw)',
+                height: 'min(380px, 85vw)',
                 borderRadius: '50%',
                 background: 'radial-gradient(circle, rgba(254, 240, 138, 0.45) 0%, rgba(253, 230, 138, 0.15) 50%, transparent 70%)',
                 zIndex: 0,
@@ -452,7 +453,7 @@ export default function HomeEducationalSection() {
           {/* Guide Grid with Harmonious Gradient Accents */}
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: '1.75rem',
           }}>
             {guides.map(g => (

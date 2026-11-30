@@ -3,7 +3,7 @@ import { PageShell } from '@/app/components/SiteShell';
 import OutlineHeroVisual from '@/app/components/OutlineHeroVisual';
 
 export const metadata = {
-  title: 'Country Outline Quiz — Guess Country by Map Shape (Free) | LostStreet',
+  title: 'Country Outline Quiz — Guess Country by Shape (Free)',
   description:
     "Can you identify world countries by their outline shape alone? Play LostStreet's free Country Outline Quiz. 166 vector silhouettes, 4-choice speedruns, 3 clue lifelines & zero sign-up.",
   alternates: { canonical: 'https://www.loststreet.online/outline-guesser' },
@@ -85,6 +85,20 @@ const faqJsonLd = {
   ],
 };
 
+const gameJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: 'LostStreet Country Outline Quiz',
+  alternateName: ['Outline Guesser', 'Guess Country by Shape Quiz'],
+  url: 'https://www.loststreet.online/outline-guesser',
+  applicationCategory: 'GameApplication',
+  applicationSubCategory: 'Geography Quiz',
+  operatingSystem: 'Web',
+  isAccessibleForFree: true,
+  description: 'Free country silhouette quiz where players identify 166 nations by border outlines with speedrun timers and lifelines.',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+};
+
 const breadcrumbJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -109,6 +123,10 @@ export default function OutlineGuesserPage() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(gameJsonLd) }}
       />
 
       <PageShell

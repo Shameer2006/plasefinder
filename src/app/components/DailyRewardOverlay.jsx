@@ -308,12 +308,15 @@ export default function DailyRewardOverlay({ forceOpen = false, onClose }) {
         </div>
 
         {/* 7-Tile Progression Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: '12px',
-          marginBottom: '1.5rem',
-        }}>
+        <div
+          className="daily-reward-grid"
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(4, 1fr)',
+            gap: '12px',
+            marginBottom: '1.5rem',
+          }}
+        >
           {REWARD_CONFIG.map((tile) => {
             const isClaimed = streakInfo.canClaim 
               ? tile.day < currentStreakDay 

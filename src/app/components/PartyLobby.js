@@ -102,12 +102,12 @@ export default function PartyLobby({ gameId }) {
 
   if (!matchData || !userProfile) {
     return (
-      <div style={{
+      <div className="party-lobby-container" style={{
         display: 'flex',
         flexDirection: 'column',
         alignItems: 'center',
         justifyContent: 'center',
-        minHeight: '100vh',
+        minHeight: '100dvh',
         background: 'radial-gradient(circle at center, #1e293b 0%, #0f172a 100%)',
         color: 'white',
         fontFamily: '"Outfit", sans-serif'

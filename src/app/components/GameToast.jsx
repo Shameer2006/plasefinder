@@ -126,7 +126,7 @@ function GameToastItem({ toast, onRemove }) {
         cursor: 'pointer',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
-        width: '320px',
+        width: 'min(320px, calc(100vw - 24px))',
         maxWidth: 'calc(100vw - 2.5rem)',
         fontFamily: '"Outfit", sans-serif',
         transition: 'all 0.35s cubic-bezier(0.16,1,0.3,1)',

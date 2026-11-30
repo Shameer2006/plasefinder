@@ -183,7 +183,7 @@ export default function FlagsExplorer({ onClose }) {
             borderRadius: '3px',
             overflow: 'hidden'
           }}>
-            <div style={{
+            <div className="flags-explorer-header" style={{
               width: `${(exploredCountries.length / countriesList.length) * 100}%`,
               height: '100%',
               background: 'linear-gradient(90deg, #00f2fe, #4facfe)',
@@ -222,7 +222,7 @@ export default function FlagsExplorer({ onClose }) {
           <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
             
             {/* SEARCH & FILTERS BAR */}
-            <div style={{
+            <div className="flags-explorer-header" style={{
               padding: '1rem 2rem',
               background: 'rgba(0,0,0,0.2)',
               borderBottom: '1px solid rgba(255,255,255,0.05)',
@@ -230,9 +230,9 @@ export default function FlagsExplorer({ onClose }) {
               flexDirection: 'column',
               gap: '1rem'
             }}>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', alignItems: 'center' }}>
+              <div className="flags-explorer-header" style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', alignItems: 'center' }}>
                 {/* Search input */}
-                <div style={{ position: 'relative', flex: 1, minWidth: '280px' }}>
+                <div className="flags-explorer-header" style={{ position: 'relative', flex: '1 1 min(280px, 100%)', minWidth: 0 }}>
                   <span style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#9ca3af' }}>
                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                   </span>
@@ -257,7 +257,7 @@ export default function FlagsExplorer({ onClose }) {
                 </div>
 
                 {/* Continent selection tabs */}
-                <div style={{
+                <div className="flags-explorer-header" style={{
                   display: 'flex',
                   gap: '4px',
                   background: 'rgba(255,255,255,0.03)',
@@ -291,13 +291,13 @@ export default function FlagsExplorer({ onClose }) {
             </div>
 
             {/* FLAG CARDS GRID */}
-            <div style={{
+            <div className="flags-explorer-header" style={{
               flex: 1,
               padding: isMobile ? '1rem' : '2rem',
               overflowY: 'auto'
             }}>
               {filteredCountries.length === 0 ? (
-                <div style={{
+                <div className="flags-explorer-header" style={{
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
@@ -310,9 +310,9 @@ export default function FlagsExplorer({ onClose }) {
                   <p style={{ fontSize: '0.9rem', marginTop: '4px' }}>Try adjusting your search keywords or continent selection.</p>
                 </div>
               ) : (
-                <div style={{
+                <div className="flags-explorer-header" style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fill, minmax(min(140px, 100%), 1fr))',
                   gap: isMobile ? '12px' : '20px',
                   justifyContent: 'center'
                 }}>
@@ -337,7 +337,7 @@ export default function FlagsExplorer({ onClose }) {
                       >
                         {/* Checked marker if read */}
                         {isRead && (
-                          <div style={{
+                          <div className="flags-explorer-header" style={{
                             position: 'absolute',
                             top: '8px',
                             right: '8px',
@@ -359,7 +359,7 @@ export default function FlagsExplorer({ onClose }) {
                         )}
                         
                         {/* Flag image */}
-                        <div style={{
+                        <div className="flags-explorer-header" style={{
                           width: '100%',
                           aspectRatio: '3/2',
                           background: '#111827',
@@ -383,7 +383,7 @@ export default function FlagsExplorer({ onClose }) {
                         </div>
 
                         {/* Card metadata */}
-                        <div style={{
+                        <div className="flags-explorer-header" style={{
                           padding: '10px 12px',
                           display: 'flex',
                           flexDirection: 'column',
@@ -430,7 +430,7 @@ export default function FlagsExplorer({ onClose }) {
           }}>
             
             {/* SWIPE NAVIGATION */}
-            <div style={{
+            <div className="flags-explorer-header" style={{
               display: 'flex',
               justifyContent: 'space-between',
               alignItems: 'center',
@@ -473,7 +473,7 @@ export default function FlagsExplorer({ onClose }) {
                   gap: '6px'
                 }}
               >
-                <div style={{
+                <div className="flags-explorer-header" style={{
                   width: '8px',
                   height: '8px',
                   borderRadius: '50%',
@@ -502,7 +502,7 @@ export default function FlagsExplorer({ onClose }) {
             </div>
 
             {/* HERO CARD (Flag, Name, Continent & Stats) */}
-            <div style={{
+            <div className="flags-explorer-header" style={{
               display: 'flex',
               flexDirection: isMobile ? 'column' : 'row',
               gap: '2rem',
@@ -516,7 +516,7 @@ export default function FlagsExplorer({ onClose }) {
             }} className="glass-panel">
               
               {/* Giant Flag */}
-              <div style={{
+              <div className="flags-explorer-header" style={{
                 maxWidth: isMobile ? '100%' : '320px',
                 width: '100%',
                 aspectRatio: '3/2',
@@ -534,7 +534,7 @@ export default function FlagsExplorer({ onClose }) {
               </div>
 
               {/* Stats Panel */}
-              <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%' }}>
+              <div className="flags-explorer-header" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '1rem', width: '100%' }}>
                 <div>
                   <span style={{
                     background: 'rgba(0, 242, 254, 0.1)',
@@ -560,7 +560,7 @@ export default function FlagsExplorer({ onClose }) {
                   </h2>
                 </div>
 
-                <div style={{
+                <div className="flags-explorer-header" style={{
                   display: 'grid',
                   gridTemplateColumns: '1fr 1fr',
                   gap: '12px',
@@ -569,19 +569,19 @@ export default function FlagsExplorer({ onClose }) {
                   borderRadius: '16px',
                   border: '1px solid rgba(255,255,255,0.04)'
                 }}>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className="flags-explorer-header" style={{ display: 'flex', flexDirection: 'column' }}>
                     <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Capital City</span>
                     <strong style={{ fontSize: '1rem', color: '#e5e7eb' }}>{activeCountry.capital}</strong>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className="flags-explorer-header" style={{ display: 'flex', flexDirection: 'column' }}>
                     <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Population</span>
                     <strong style={{ fontSize: '1rem', color: '#e5e7eb' }}>{activeCountry.population}</strong>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className="flags-explorer-header" style={{ display: 'flex', flexDirection: 'column' }}>
                     <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Currency</span>
                     <strong style={{ fontSize: '1rem', color: '#e5e7eb' }}>{activeCountry.currency}</strong>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column' }}>
+                  <div className="flags-explorer-header" style={{ display: 'flex', flexDirection: 'column' }}>
                     <span style={{ fontSize: '0.75rem', color: '#9ca3af' }}>Languages</span>
                     <strong style={{ fontSize: '0.95rem', color: '#e5e7eb', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={activeCountry.languages.join(', ')}>
                       {activeCountry.languages.join(', ')}
@@ -592,7 +592,7 @@ export default function FlagsExplorer({ onClose }) {
             </div>
 
             {/* CHRONICLE ARTICLE SECTIONS */}
-            <div style={{
+            <div className="flags-explorer-header" style={{
               display: 'flex',
               flexDirection: 'column',
               gap: '2.5rem',

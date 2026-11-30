@@ -131,7 +131,7 @@ export default function FlagGuesserPage() {
             marginBottom: '3rem'
           }}>
             {/* Left Column (Text) */}
-            <div style={{ flex: '1 1 500px', maxWidth: '650px', textAlign: 'left' }}>
+            <div style={{ flex: '1 1 min(500px, 100%)', maxWidth: '650px', minWidth: 0, textAlign: 'left' }}>
 
             {/* Eyebrow Badge */}
             <div style={{
@@ -313,7 +313,7 @@ export default function FlagGuesserPage() {
 
           <div style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(300px, 100%), 1fr))',
             gap: '1.5rem'
           }}>
             {/* Mode 1: Easy */}

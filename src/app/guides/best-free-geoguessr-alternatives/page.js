@@ -210,6 +210,49 @@ export default function ArticlePage() {
             </ul>
 
             <h2 style={headingStyle}>Quick Feature Comparison</h2>
+            <div style={{ overflowX: 'auto', marginBottom: '1.5rem', borderRadius: '12px', border: '1px solid #e5e7eb' }}>
+              <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.92rem', fontFamily: '"Inter", system-ui, sans-serif', textAlign: 'left', background: '#ffffff' }}>
+                <thead>
+                  <tr style={{ background: '#f8fafc', borderBottom: '2px solid #e5e7eb', color: '#0f172a' }}>
+                    <th style={{ padding: '12px 14px', fontWeight: 800 }}>Platform</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 800 }}>Price</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 800 }}>Daily Limit</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 800 }}>Multiplayer</th>
+                    <th style={{ padding: '12px 14px', fontWeight: 800 }}>Extra Modes</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr style={{ borderBottom: '1px solid #f1f5f9', background: '#f0fdf4' }}>
+                    <td style={{ padding: '12px 14px', fontWeight: 800, color: '#065f46' }}>LostStreet</td>
+                    <td style={{ padding: '12px 14px', fontWeight: 700, color: '#059669' }}>100% Free</td>
+                    <td style={{ padding: '12px 14px' }}>Unlimited</td>
+                    <td style={{ padding: '12px 14px' }}>1v1 Duels &amp; 20-Player Party</td>
+                    <td style={{ padding: '12px 14px' }}><Link href="/flag-guesser" style={{ color: '#059669', fontWeight: 700 }}>Flag Guesser</Link> &amp; <Link href="/outline-guesser" style={{ color: '#059669', fontWeight: 700 }}>Outline Quiz</Link></td>
+                  </tr>
+                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <td style={{ padding: '12px 14px', fontWeight: 700 }}>GeoGuessr (Free)</td>
+                    <td style={{ padding: '12px 14px' }}>Paywalled</td>
+                    <td style={{ padding: '12px 14px' }}>Timed / Restricted</td>
+                    <td style={{ padding: '12px 14px' }}>Subscription</td>
+                    <td style={{ padding: '12px 14px' }}>Pro-only modes</td>
+                  </tr>
+                  <tr style={{ borderBottom: '1px solid #f1f5f9' }}>
+                    <td style={{ padding: '12px 14px', fontWeight: 700 }}>Geotastic</td>
+                    <td style={{ padding: '12px 14px' }}>Donation-supported</td>
+                    <td style={{ padding: '12px 14px' }}>Free with prompts</td>
+                    <td style={{ padding: '12px 14px' }}>Custom lobbies</td>
+                    <td style={{ padding: '12px 14px' }}>Community maps</td>
+                  </tr>
+                  <tr>
+                    <td style={{ padding: '12px 14px', fontWeight: 700 }}>OpenGuessr</td>
+                    <td style={{ padding: '12px 14px' }}>Free</td>
+                    <td style={{ padding: '12px 14px' }}>Unlimited</td>
+                    <td style={{ padding: '12px 14px' }}>Basic multiplayer</td>
+                    <td style={{ padding: '12px 14px' }}>Open map APIs</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
             <p>
               If you are deciding where to play today, choose based on what matters most to your session: pick <strong>LostStreet</strong> for instant browser play with 780,000+ Street View locations, 1v1 duels, and zero paywalls; pick <strong>Geotastic</strong> if you enjoy community-created custom maps and don&apos;t mind donation prompts; or pick <strong>OpenGuessr</strong> if you want an open-source sandbox outside Google Maps.
             </p>

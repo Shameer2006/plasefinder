@@ -1,4 +1,5 @@
 import Link from "next/link";
+import HardCountryMiniQuiz from "@/app/components/HardCountryMiniQuiz";
 
 export const metadata = {
   title: "Top 10 Hardest Countries to Guess (Can You Spot #1?)",
@@ -177,6 +178,8 @@ export default function ArticlePage() {
             </p>
             <p>While some locations offer immediate clues — like a Parisian café or a New York yellow cab — others are notoriously designed to make you lose points. According to top players, the hardest countries to guess aren&apos;t always the most obscure. Often, they are the massive, sprawling nations that share &quot;lookalike&quot; biomes with their neighbors.</p>
             <p>Here are the 10 hardest countries to guess in Street View geography games, and the visual traps that make them so difficult.</p>
+
+            <HardCountryMiniQuiz />
 
             <hr style={hrStyle} />
             <h2 style={headingStyle}>#1 — Russia: The Endless Birch</h2>

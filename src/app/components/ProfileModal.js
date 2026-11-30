@@ -750,7 +750,7 @@ export default function ProfileModal({ userProfile, user, onClose, onProfileUpda
                         padding: '6px 12px', background: 'rgba(0,0,0,0.5)',
                         border: nameError ? '1px solid #ef4444' : '1px solid #10b981',
                         borderRadius: '8px', color: 'white', fontSize: '1rem',
-                        fontWeight: 800, outline: 'none', width: '160px'
+                        fontWeight: 800, outline: 'none', width: 'min(160px, 100%)'
                       }}
                     />
                     <button
@@ -1051,7 +1051,7 @@ export default function ProfileModal({ userProfile, user, onClose, onProfileUpda
                     { label: 'DUELS LOST', value: losses, gold: false },
                     { label: 'WIN RATE', value: `${winRate}%`, gold: true },
                   ].map(stat => (
-                    <div key={stat.label} style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '12px 16px', minWidth: '130px', flex: '1 1 auto', textAlign: 'center' }}>
+                    <div key={stat.label} style={{ background: 'rgba(0,0,0,0.3)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '14px', padding: '12px 16px', minWidth: 'min(130px, 100%)', flex: '1 1 auto', textAlign: 'center' }}>
                       <div style={{ fontSize: '0.7rem', color: '#9ca3af', fontWeight: 800, textTransform: 'uppercase', marginBottom: '4px' }}>{stat.label}</div>
                       <div style={{ fontSize: '1.4rem', fontWeight: 900, color: stat.gold ? '#fbbf24' : 'white' }}>{stat.value}</div>
                     </div>
