@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 import continentMapping from '../../../public/continentMapping.json';
 import countryCoordinates from '../../../public/countryCoordinates.json';
 import Spinner from './Spinner';
+import HeartsHUD from './HeartsHUD';
 import AntiqueCompassBackground from './AntiqueCompassBackground';
 import { sounds } from '@/lib/sounds';
 
@@ -115,7 +116,8 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
   const [difficulty, setDifficulty] = useState(initialDifficulty || 'EASY');
   const [showDiffModal, setShowDiffModal] = useState(!initialDifficulty);
   const [round, setRound] = useState(1);
-  const [maxRounds] = useState(5);
+  const [lives, setLives] = useState(5);
+  const [correctCount, setCorrectCount] = useState(0);
   const [score, setScore] = useState(0);
   const [roundScore, setRoundScore] = useState(0);
   const [distanceKm, setDistanceKm] = useState(null);
@@ -213,8 +215,10 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
     setRoundScore(earned);
     if (isCorrect) {
       setScore(prev => prev + 5000);
+      setCorrectCount(prev => prev + 1);
       try { sounds.playCorrect(); } catch (e) {}
     } else {
+      setLives(prev => Math.max(0, prev - 1));
       try { sounds.playWrong(); } catch (e) {}
     }
     setRoundState('RESULT');
@@ -232,6 +236,12 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
     setUserGuess(userPin);
     setScore(prev => prev + earned);
 
+    if (dist <= 500) {
+      setCorrectCount(prev => prev + 1);
+    } else {
+      setLives(prev => Math.max(0, prev - 1));
+    }
+
     if (earned >= 3500) {
       try { sounds.playCorrect(); } catch (e) {}
     } else {
@@ -242,7 +252,7 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
   };
 
   const handleNext = () => {
-    if (round < maxRounds) {
+    if (lives > 0) {
       startNextRound(round + 1, usedFlags);
     } else {
       setRoundState('FINISHED');
@@ -253,6 +263,8 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
     setDifficulty(newDiff);
     setShowDiffModal(false);
     setRound(1);
+    setLives(5);
+    setCorrectCount(0);
     setScore(0);
     setUsedFlags([]);
     startNextRound(1, []);
@@ -299,8 +311,8 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
 
   // ── GAME OVER / FINISHED VIEW ───────────────────────────────────────
   if (roundState === 'FINISHED') {
-    const maxPossible = maxRounds * 5000;
-    const percentage = Math.round((score / maxPossible) * 100);
+    const maxPossible = Math.max(1, round) * 5000;
+    const percentage = Math.round((correctCount / Math.max(1, round)) * 100);
     let ratingTitle = 'Great Job!';
     let ratingDesc = 'Keep practicing to master all world flags.';
     if (percentage >= 90) {
@@ -473,12 +485,13 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
       margin: '0 auto',
       pointerEvents: 'none'
     }}>
-      <div style={{ display: 'flex', gap: '0.55rem', alignItems: 'center', pointerEvents: 'auto' }}>
+      <div style={{ display: 'flex', gap: '0.55rem', alignItems: 'center', pointerEvents: 'auto', flexWrap: 'wrap' }}>
+        <HeartsHUD lives={lives} maxLives={5} variant="light" />
         <div style={hudPillStyle}>
           <span style={{ color: '#7c6146', textTransform: 'uppercase', fontSize: '0.68rem', letterSpacing: '0.06em' }}>
             Round
           </span>
-          <span style={{ color: '#111827' }}>{round} / {maxRounds}</span>
+          <span style={{ color: '#111827' }}>{round}</span>
         </div>
         <div style={hudPillStyle}>
           <span style={{ color: '#7c6146', textTransform: 'uppercase', fontSize: '0.68rem', letterSpacing: '0.06em' }}>
@@ -728,7 +741,7 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
               }}
               onClick={handleNext}
             >
-              <span>{round < maxRounds ? 'Next Round' : 'View Final Score'}</span>
+              <span>{lives > 0 ? 'Next Round' : 'View Final Score'}</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />
@@ -951,7 +964,7 @@ export default function FlagGame({ onReturnToMenu, initialDifficulty = 'EASY' })
               }}
               onClick={handleNext}
             >
-              <span>{round < maxRounds ? 'Next Round' : 'View Final Score'}</span>
+              <span>{lives > 0 ? 'Next Round' : 'View Final Score'}</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />

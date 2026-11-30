@@ -20,6 +20,7 @@ import { addXp, updateBestScore, updateEndlessStats, updateUserCoins } from '@/l
 import { saveGameResult } from '@/lib/db';
 import { useAuth } from '@/lib/AuthContext';
 import LevelUpOverlay from './LevelUpOverlay';
+import HeartsHUD from './HeartsHUD';
 import dynamic from 'next/dynamic';
 
 const ResultsMap = dynamic(() => import('./ResultsMap'), { ssr: false });
@@ -105,7 +106,7 @@ export default function ResultScreen() {
   const { 
     currentLocation, userGuess, difficulty, 
     score, addScore,
-    currentRound, maxRounds, setMaxRounds,
+    currentRound, lives, maxLives, loseLife,
     nextRound, setGameState, resetGame, addGameResult,
     isRareRound, isDailyChallenge,
     gameMode, currentStreak, setCurrentStreak, setCurrentEndlessStreak,
@@ -129,7 +130,7 @@ export default function ResultScreen() {
   const [countdownPaused, setCountdownPaused] = useState(false);
   const countdownRef = useRef(null);
 
-  const isFinalRound = currentRound >= maxRounds;
+  const isFinalRound = isDailyChallenge ? true : (lives <= 0);
   const isChoiceMode = difficulty === 'EASY' || (difficulty === 'MEDIUM' && currentRound % 2 !== 0);
   const isGuessCorrect = isChoiceMode 
     ? (userGuess?.country === currentLocation?.country)
@@ -192,6 +193,11 @@ export default function ResultScreen() {
       setCurrentStreak(0);
     }
 
+    // Deduct 1 heart on any mistake guess (in all non-daily modes)
+    if (!isDailyChallenge && !isCorrect) {
+      loseLife();
+    }
+
     if (gameMode === 'ENDLESS') {
       if (isCorrect) {
         setCurrentEndlessStreak(useGameStore.getState().currentEndlessStreak + 1);
@@ -231,7 +237,7 @@ export default function ResultScreen() {
   }, [showMapOnly, isFinalRound, countdownPaused, showEndlessWrongGuess]);
 
   const handleNext = () => {
-    if (currentRound < maxRounds) {
+    if (!isDailyChallenge && useGameStore.getState().lives > 0) {
       nextRound();
       setGameState('LOADING');
     }
@@ -483,8 +489,9 @@ export default function ResultScreen() {
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '4px' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
               <span style={{ padding: '4px 10px', borderRadius: '8px', background: 'rgba(56, 189, 248, 0.15)', border: '1px solid rgba(56, 189, 248, 0.3)', color: '#38bdf8', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.05em' }}>
-                {gameMode === 'ENDLESS' ? `ENDLESS ROUND ${currentRound}` : `ROUND ${currentRound} OF ${maxRounds}`}
+                {isDailyChallenge ? 'DAILY CHALLENGE' : `SURVIVAL ROUND ${currentRound}`}
               </span>
+              {!isDailyChallenge && <HeartsHUD lives={lives} maxLives={maxLives} variant="dark" />}
               {isRareRound && (
                 <span style={{ padding: '4px 10px', borderRadius: '8px', background: 'rgba(251, 191, 36, 0.15)', border: '1px solid rgba(251, 191, 36, 0.3)', color: '#fbbf24', fontSize: '0.75rem', fontWeight: 800, display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                   <StarSvg size={12} /> 2X BONUS
@@ -555,15 +562,15 @@ export default function ResultScreen() {
             </span>
           </div>
 
-          {showEndlessWrongGuess ? (
+          {showEndlessWrongGuess && lives > 0 ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem', width: '100%', marginTop: '0.2rem' }}>
-              <div style={{ padding: '0.75rem', background: 'rgba(239, 68, 68, 0.2)', border: '1px solid #ef4444', borderRadius: '12px', color: '#fca5a5', fontWeight: 800, fontSize: '0.85rem' }}>Wrong Guess! Streak Reset.</div>
+              <div style={{ padding: '0.75rem', background: 'rgba(239, 68, 68, 0.2)', border: '1px solid #ef4444', borderRadius: '12px', color: '#fca5a5', fontWeight: 800, fontSize: '0.85rem' }}>Wrong Guess! 1 Heart Lost ({lives} left).</div>
               <div style={{ display: 'flex', gap: '8px' }}>
                 <button onClick={() => { setShowEndlessWrongGuess(false); handleNext(); }} style={{ flex: 1, padding: '12px 16px', borderRadius: '12px', background: 'linear-gradient(135deg, #10b981, #059669)', color: 'white', fontWeight: 800, border: 'none', cursor: 'pointer', fontSize: '0.92rem' }}>Continue Playing</button>
                 <button onClick={handleFinish} style={{ padding: '12px 16px', borderRadius: '12px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.15)', color: 'white', fontWeight: 700, cursor: 'pointer', fontSize: '0.92rem' }}>Quit & Collect XP</button>
               </div>
             </div>
-          ) : currentRound < maxRounds ? (
+          ) : !isFinalRound ? (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
               <button onClick={handleNext} style={{ background: 'linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)', color: 'white', border: 'none', borderRadius: '14px', padding: isMobile ? '12px 20px' : '14px 24px', fontWeight: 900, fontSize: isMobile ? '1rem' : '1.1rem', cursor: 'pointer', position: 'relative', overflow: 'hidden', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', boxShadow: '0 8px 24px rgba(59, 130, 246, 0.4)', transition: 'all 0.2s ease' }}>
                 <span>{countdownPaused ? 'Next Round' : `Next Round (${countdown}s)`}</span>

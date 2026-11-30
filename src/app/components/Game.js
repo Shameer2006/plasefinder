@@ -3,6 +3,7 @@ import { useEffect, useState, useRef, useCallback } from 'react';
 import { useGameStore } from '@/lib/store';
 import PanoramaViewer from './PanoramaViewer';
 import MultipleChoicePanel from './MultipleChoicePanel';
+import HeartsHUD from './HeartsHUD';
 import ResultScreen from './ResultScreen';
 import CircleToSearch from './CircleToSearch';
 import { fetchRandomLocation } from '@/lib/locationManager';
@@ -19,7 +20,7 @@ export default function Game() {
   const { 
     gameState, setGameState, resetGame,
     difficulty, gameMode,
-    currentRound, maxRounds, 
+    currentRound, lives, maxLives, isDailyChallenge, 
     score, 
     setCurrentLocation, setOptions, setUserGuess,
     circleSearchActive,
@@ -153,9 +154,12 @@ export default function Game() {
       {/* Unified Gameplay Top HUD Bar */}
       <header className="game-top-hud" aria-label="Game status">
         <div className="game-top-hud-left">
+          {/* 5 Hearts Survival Meter */}
+          {!isDailyChallenge && <HeartsHUD lives={lives} maxLives={maxLives} variant="dark" />}
+
           {/* Round Panel */}
           <div className="glass-panel game-hud-badge">
-            Round: {currentRound} {gameMode !== 'ENDLESS' && `/ ${maxRounds}`}
+            {isDailyChallenge ? 'Daily Challenge' : `Round: ${currentRound}`}
             {isRareRound && (
               <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="#fbbf24" stroke="#fbbf24" strokeWidth="1"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
             )}

@@ -3,12 +3,13 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Link from 'next/link';
 import CountrySilhouette from './CountrySilhouette';
+import HeartsHUD from './HeartsHUD';
 import CoinIcon from './CoinIcon';
 import AntiqueCompassBackground from './AntiqueCompassBackground';
 import { sounds } from '@/lib/sounds';
 import { useGameStore } from '@/lib/store';
 
-const TOTAL_ROUNDS = 5;
+const MAX_LIVES = 5;
 const ROUND_TIME_SECONDS = 15;
 
 function FlagThumbnail({ code, width = 22, height = 15 }) {
@@ -101,6 +102,7 @@ export default function OutlineGame({ onReturnToMenu }) {
 
   // Round State
   const [round, setRound] = useState(1);
+  const [lives, setLives] = useState(MAX_LIVES);
   const [score, setScore] = useState(0);
   const [streak, setStreak] = useState(0);
   const [roundScore, setRoundScore] = useState(0);
@@ -220,6 +222,7 @@ export default function OutlineGame({ onReturnToMenu }) {
     setRoundState('RESULT');
     setSelectedOption('TIMEOUT');
     setStreak(0);
+    setLives((prev) => Math.max(0, prev - 1));
     setRoundHistory((prev) => [...prev, false]);
     try {
       sounds.playTimeout();
@@ -273,6 +276,7 @@ export default function OutlineGame({ onReturnToMenu }) {
       } else {
         setRoundScore(0);
         setStreak(0);
+        setLives((prev) => Math.max(0, prev - 1));
         try {
           sounds.playWrong();
         } catch {}
@@ -281,9 +285,9 @@ export default function OutlineGame({ onReturnToMenu }) {
     [roundState, target, timeLeft, streak, addCoins]
   );
 
-  // Advance to next round or finish
+  // Advance to next round or finish when all 5 hearts are lost
   const handleNextRound = useCallback(() => {
-    if (round >= TOTAL_ROUNDS) {
+    if (lives <= 0) {
       setRoundState('FINISHED');
       try {
         if (correctCount >= 3) {
@@ -295,7 +299,7 @@ export default function OutlineGame({ onReturnToMenu }) {
     } else {
       startRound(round + 1, usedCodes);
     }
-  }, [round, correctCount, usedCodes, startRound]);
+  }, [lives, round, correctCount, usedCodes, startRound]);
 
   // Keyboard navigation
   useEffect(() => {
@@ -353,6 +357,7 @@ export default function OutlineGame({ onReturnToMenu }) {
 
   const handleRestart = () => {
     setRound(1);
+    setLives(MAX_LIVES);
     setScore(0);
     setStreak(0);
     setCorrectCount(0);
@@ -506,7 +511,7 @@ export default function OutlineGame({ onReturnToMenu }) {
 
   // ── FINISHED STATE MODAL ────────────────────────────────────────────────────
   if (roundState === 'FINISHED') {
-    const accuracy = Math.round((correctCount / TOTAL_ROUNDS) * 100);
+    const accuracy = Math.round((correctCount / Math.max(1, round)) * 100);
 
     return (
       <div
@@ -585,7 +590,7 @@ export default function OutlineGame({ onReturnToMenu }) {
           </h2>
           <p style={{ color: '#5c4632', fontSize: '0.96rem', margin: '0 0 1.5rem' }}>
             You identified <strong style={{ color: '#111827' }}>{correctCount}</strong> of{' '}
-            <strong style={{ color: '#111827' }}>{TOTAL_ROUNDS}</strong> country outlines accurately.
+            <strong style={{ color: '#111827' }}>{round}</strong> rounds survived ({correctCount} accurate).
           </p>
 
           <div
@@ -794,14 +799,15 @@ export default function OutlineGame({ onReturnToMenu }) {
           pointerEvents: 'none',
         }}
       >
-        {/* Left: Round, Score, Streak */}
-        <div style={{ display: 'flex', gap: '0.55rem', alignItems: 'center', pointerEvents: 'auto' }}>
+        {/* Left: Hearts, Round, Score, Streak */}
+        <div style={{ display: 'flex', gap: '0.55rem', alignItems: 'center', pointerEvents: 'auto', flexWrap: 'wrap' }}>
+          <HeartsHUD lives={lives} maxLives={MAX_LIVES} variant="light" />
           <div style={hudPillStyle}>
             <span style={{ color: '#7c6146', textTransform: 'uppercase', fontSize: '0.68rem', letterSpacing: '0.06em' }}>
               Round
             </span>
             <span style={{ color: '#111827' }}>
-              {round} / {TOTAL_ROUNDS}
+              {round}
             </span>
           </div>
 
@@ -943,36 +949,8 @@ export default function OutlineGame({ onReturnToMenu }) {
                 <span>Country Outline Quiz</span>
               </div>
 
-              {/* 5-Round Tracker Dots */}
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }} aria-label={`Round ${round} of ${TOTAL_ROUNDS}`}>
-                {Array.from({ length: TOTAL_ROUNDS }).map((_, i) => {
-                  const pastResult = roundHistory[i];
-                  const isCurrent = i + 1 === round && roundState !== 'RESULT';
-                  let bg = 'rgba(160, 125, 85, 0.22)';
-                  let border = 'transparent';
-                  if (pastResult === true) {
-                    bg = '#059669';
-                  } else if (pastResult === false) {
-                    bg = '#dc2626';
-                  } else if (isCurrent) {
-                    bg = '#f59e0b';
-                    border = 'rgba(180, 83, 9, 0.35)';
-                  }
-                  return (
-                    <span
-                      key={i}
-                      style={{
-                        width: isCurrent ? '18px' : '8px',
-                        height: '8px',
-                        borderRadius: '99px',
-                        background: bg,
-                        border: `1px solid ${border}`,
-                        transition: 'all 0.25s ease',
-                      }}
-                    />
-                  );
-                })}
-              </div>
+              {/* 5-Heart Survival Status */}
+              <HeartsHUD lives={lives} maxLives={MAX_LIVES} variant="light" />
             </div>
 
             <h2
@@ -1389,7 +1367,7 @@ export default function OutlineGame({ onReturnToMenu }) {
               }}
               onClick={handleNextRound}
             >
-              <span>{round < TOTAL_ROUNDS ? 'Next Round' : 'View Final Score'}</span>
+              <span>{lives > 0 ? 'Next Round' : 'View Final Score'}</span>
               <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="5" y1="12" x2="19" y2="12" />
                 <polyline points="12 5 19 12 12 19" />

@@ -341,6 +341,7 @@ export default function MultiplayerGame({ gameId }) {
 
       let duelKnockout = false;
       let nextHealth = null;
+      let nextLives = null;
 
       if (isDuel && playerIds.length === 2) {
         const p1 = playerIds[0];
@@ -360,12 +361,27 @@ export default function MultiplayerGame({ gameId }) {
 
         nextHealth = { [p1]: nextH1, [p2]: nextH2 };
         if (nextH1 === 0 || nextH2 === 0) duelKnockout = true;
+      } else {
+        // 5-Heart Survival for Unranked & Party modes: any mistake (<2500 pts) costs 1 heart
+        nextLives = {};
+        let anyAlive = false;
+        let anyBusted = false;
+        playerIds.forEach((pid) => {
+          const prevHearts = matchData.lives?.[pid] ?? 5;
+          const rs = matchData.players[pid]?.roundScore || 0;
+          const updatedHearts = rs >= 2500 ? prevHearts : Math.max(0, prevHearts - 1);
+          nextLives[pid] = updatedHearts;
+          if (updatedHearts > 0) anyAlive = true;
+          if (updatedHearts === 0) anyBusted = true;
+        });
+        if (!anyAlive || (!isParty && anyBusted)) duelKnockout = true;
       }
 
-      if (duelKnockout || matchData.round >= maxRounds) {
+      if (duelKnockout) {
         // Game Over! Update ELOs in user profiles
         const updates = { status: 'finished' };
         if (nextHealth) updates.health = nextHealth;
+        if (nextLives) updates.lives = nextLives;
         await updateDoc(doc(db, 'matches', gameId), updates);
         
         if (!isParty && playerIds.length === 2) {
@@ -406,6 +422,7 @@ export default function MultiplayerGame({ gameId }) {
             roundStartTime: Date.now()
           };
           if (nextHealth) updates.health = nextHealth;
+          if (nextLives) updates.lives = nextLives;
           // Reset ready state for all players
           playerIds.forEach(id => {
             updates[`players.${id}.ready`] = false;
