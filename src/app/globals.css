@@ -28,7 +28,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Glassmorphism utility */
@@ -391,8 +391,8 @@ body {
 
 @media (max-width: 768px) {
   .home-page {
-    overflow-x: hidden;
-    overflow-y: auto;
+    overflow-x: clip;
+    overflow-y: visible;
   }
 
   .home-content {
@@ -1603,7 +1603,8 @@ button:focus-visible {
 @media (max-width: 768px) {
   /* Dynamic Viewport & Base Layout */
   html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: auto;
     touch-action: manipulation;
   }
 

@@ -596,9 +596,9 @@ export default function Home() {
   return (
     <main id="main-content" className="home-page" style={{
       minHeight: '100dvh',
-      width: '100vw',
-      overflowX: 'hidden',
-      overflowY: 'auto',
+      width: '100%',
+      overflowX: 'clip',
+      overflowY: 'visible',
       position: 'relative',
       color: 'white',
       backgroundColor: '#0a0d1a'

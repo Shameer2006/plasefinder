@@ -6,7 +6,15 @@ import { useGameStore } from '@/lib/store';
 
 export default function PlaygamaBridgeInit() {
   useEffect(() => {
-    initPlaygamaBridge();
+    const isIframe = typeof window !== 'undefined' && window.self !== window.top;
+    const isPlaygamaHost = typeof window !== 'undefined' && (
+      window.location.search.includes('platform=') ||
+      document.referrer.includes('playgama')
+    );
+
+    if (isIframe || isPlaygamaHost) {
+      initPlaygamaBridge();
+    }
 
     const handleVisibilityChange = () => {
       const hidden = document.visibilityState === 'hidden';
