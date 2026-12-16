@@ -2,8 +2,8 @@ import Link from "next/link";
 import HardCountryMiniQuiz from "@/app/components/HardCountryMiniQuiz";
 
 export const metadata = {
-  title: "Top 10 Hardest Countries to Guess (Can You Spot #1?)",
-  description: "Think you know #1? See the 10 hardest countries to guess, why players fail them, and test yourself in our free map quiz.",
+  title: "Top 10 Hardest Countries to Guess (#1 Russia & Full List)",
+  description: "Russia, Canada & Mongolia top the 10 hardest countries to guess in Street View & geography games. See the full ranked list, visual clues & mini quiz.",
   alternates: { canonical: "https://www.loststreet.online/guides/hardest-countries-to-guess" },
   keywords: [
     "hardest countries to guess", "hardest country to guess", "hard countries to guess",

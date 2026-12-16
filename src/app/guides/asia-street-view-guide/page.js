@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'How to Identify Asian Countries in Street View (2026) | LostStreet',
-  description: 'Master Asian countries in Street View games. Covers East Asia, Southeast Asia, South Asia & Central Asia — scripts, utility poles, architecture & driving side tips.',
+  title: 'Identify Asian Countries in Street View (2026) | LostStreet',
+  description: 'Master Asian countries in Street View games across East, SE, South & Central Asia with scripts, utility poles, architecture & driving side tips.',
   alternates: { canonical: 'https://www.loststreet.online/guides/asia-street-view-guide' },
   keywords: ['asia street view', 'hardest country to guess in asia', 'asian countries geography game', 'southeast asia street view clues', 'mongolia street view meta', 'indonesia street view meta', 'identify asian countries', 'loststreet asia guide'],
   openGraph: {

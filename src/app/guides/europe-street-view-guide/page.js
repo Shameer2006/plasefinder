@@ -1,8 +1,8 @@
 import Link from 'next/link';
 
 export const metadata = {
-  title: 'How to Identify European Countries in Street View (2026) | LostStreet',
-  description: 'Tell European countries apart in geography games. Country-specific road signs, bollards, license plates & architecture for Western, Eastern, Nordic & Southern Europe.',
+  title: 'Identify European Countries in Street View | LostStreet',
+  description: 'Tell European countries apart in geography games using road signs, bollards, license plates & architecture for Western, Eastern & Nordic Europe.',
   alternates: { canonical: 'https://www.loststreet.online/guides/europe-street-view-guide' },
   keywords: ['europe street view', 'hardest country to guess in europe', 'european countries geography game', 'identify european countries', 'europe bollards street view', 'loststreet europe guide'],
   openGraph: {

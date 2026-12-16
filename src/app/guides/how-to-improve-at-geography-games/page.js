@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export const metadata = {
   title: "Get Better at Geography Games (2026) | LostStreet",
-  description: "Practical strategies to improve your geography game scores. Learn languages, road signs, infrastructure, climate and more — used by top GeoGuessr & LostStreet players.",
+  description: "Practical strategies to boost your geography game scores. Learn scripts, road signs, infrastructure & climate clues used by top players.",
   alternates: { canonical: "https://www.loststreet.online/guides/how-to-improve-at-geography-games" },
   keywords: ["get better at geography games", "improve geography game score", "geoguessr tips", "street view guesser tips", "geography game practice", "how to improve geoguessr", "loststreet guide"],
   openGraph: {

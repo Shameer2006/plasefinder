@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { PageShell } from '@/app/components/SiteShell';
 
 export const metadata = {
-  title: 'What Is LostStreet? The Online Game That Turns the World Into a Detective Puzzle',
-  description: 'Most geography games ask players to remember capitals, flags, or country names. LostStreet takes a different approach: it places players inside real-world street-view panoramas and challenges them to work out where they are using visual evidence.',
+  title: 'What Is LostStreet? The Street View Detective Game',
+  description: 'LostStreet drops you into real Street View panoramas around the world to solve visual geography clues. Learn how the free game works and how to play.',
   keywords: ['loststreet', 'what is loststreet', 'geoguessr alternative free', 'geography detective game', 'street view guesser', 'lost street game explained'],
   alternates: { canonical: 'https://www.loststreet.online/blog/what-is-loststreet' },
   openGraph: {
@@ -78,6 +78,22 @@ const liStyle = {
 export default function BlogPost() {
   return (
     <PageShell breadcrumb="Blog" badgeText="Featured Article" badgeColor="green">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'Article',
+            headline: 'What Is LostStreet? The Street View Detective Game',
+            description: 'LostStreet drops you into real Street View panoramas around the world to solve visual geography clues.',
+            author: { '@type': 'Organization', name: 'LostStreet', url: 'https://www.loststreet.online/about' },
+            publisher: { '@type': 'Organization', name: 'LostStreet', url: 'https://www.loststreet.online', logo: { '@type': 'ImageObject', url: 'https://www.loststreet.online/icon.png' } },
+            datePublished: '2026-09-24T00:00:00.000Z',
+            image: 'https://www.loststreet.online/blog-loststreet-logo.png',
+            mainEntityOfPage: { '@type': 'WebPage', '@id': 'https://www.loststreet.online/blog/what-is-loststreet' },
+          }),
+        }}
+      />
       <main style={{
         background: 'transparent',
         minHeight: '100vh',

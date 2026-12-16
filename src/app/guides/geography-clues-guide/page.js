@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'Street View Clues Guide — Read the World (2026) | LostStreet',
-  description: 'An in-depth field guide to decoding every visual clue in Street View: national roadside bollards, utility pole perforations, paint conventions, license plate colors, and vehicle hardware.',
+  description: 'Field guide to decoding visual clues in Street View: roadside bollards, utility pole perforations, road paint conventions, license plates & car meta.',
   alternates: { canonical: 'https://www.loststreet.online/guides/geography-clues-guide' },
   keywords: [
     'street view clues', 'geoguessr clues guide', 'bollard identification guide', 'utility pole clues',

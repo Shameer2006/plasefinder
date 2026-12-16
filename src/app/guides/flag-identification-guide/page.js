@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: 'World Flag Guide — Identify Any Country Flag | LostStreet',
-  description: 'Learn to identify every country flag by color, pattern & region. Tricolours, crescents, crosses, stars — plus the most commonly confused flag pairs in quiz games.',
+  description: 'Learn to identify every country flag by color, pattern & region: tricolours, crescents, crosses, stars, and commonly confused flag pairs.',
   alternates: { canonical: 'https://www.loststreet.online/guides/flag-identification-guide' },
   keywords: ['identify flag', 'country flag identifier', 'flag identification', 'world flags quiz', 'flag guesser', 'country flag quiz', 'flags of the world identifier'],
   openGraph: {

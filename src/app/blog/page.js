@@ -3,8 +3,8 @@ import { PageShell } from '@/app/components/SiteShell';
 import { getAllPosts } from '@/lib/wordpress';
 
 export const metadata = {
-  title: 'LostStreet Blog — News, Strategy Guides, and Geography Articles',
-  description: 'Read the latest news, updates, and geography articles from the LostStreet editorial team. Learn geography game strategies, updates about the world detective game, and flag guessing tips.',
+  title: 'LostStreet Blog — Strategy Guides & Geography Articles',
+  description: 'Read news, updates, and geography strategy articles from LostStreet. Learn street view tips, world detective clues, and flag guessing tactics.',
   keywords: ['loststreet blog', 'geography game news', 'street view guesser updates', 'geography articles', 'flag guesser news', 'world detective game blog'],
   alternates: { canonical: 'https://www.loststreet.online/blog' },
   openGraph: {
@@ -64,6 +64,18 @@ export default async function BlogIndex() {
         }
       `}</style>
       <PageShell breadcrumb="Blog" badgeText="LostStreet Articles" badgeColor="green">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              '@context': 'https://schema.org',
+              '@type': 'CollectionPage',
+              name: 'LostStreet Blog',
+              url: 'https://www.loststreet.online/blog',
+              description: 'News, strategy guides, and geography articles from the LostStreet editorial team.',
+            }),
+          }}
+        />
         <main style={{
           background: 'transparent',
           minHeight: '100vh',

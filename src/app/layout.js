@@ -184,34 +184,41 @@ const jsonLd = [
       {
         "@type": "SiteNavigationElement",
         "position": 2,
+        "name": "Outline Guesser",
+        "description": "Identify 166 world countries by their vector border silhouette in LostStreet's free Country Outline Quiz.",
+        "url": "https://www.loststreet.online/outline-guesser"
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "position": 3,
         "name": "Guides & Strategy",
         "description": "Master street view meta clues, camera generations, road markings, and bollards with pro geography guides.",
         "url": "https://www.loststreet.online/guides"
       },
       {
         "@type": "SiteNavigationElement",
-        "position": 3,
+        "position": 4,
         "name": "Leaderboard",
         "description": "View top-ranked street view guesser players on the official LostStreet leaderboard and track competitive ELO.",
         "url": "https://www.loststreet.online/leaderboard"
       },
       {
         "@type": "SiteNavigationElement",
-        "position": 4,
+        "position": 5,
         "name": "About Us",
         "description": "Learn about LostStreet — the premier free street view guesser game featuring 780,000+ locations.",
         "url": "https://www.loststreet.online/about"
       },
       {
         "@type": "SiteNavigationElement",
-        "position": 5,
+        "position": 6,
         "name": "Community",
         "description": "Connect with the global LostStreet geography community on Reddit and Instagram to share tips and duel.",
         "url": "https://www.loststreet.online/community"
       },
       {
         "@type": "SiteNavigationElement",
-        "position": 6,
+        "position": 7,
         "name": "Contact Us",
         "description": "Contact the LostStreet team for player support, feature suggestions, and partnership inquiries.",
         "url": "https://www.loststreet.online/contact"

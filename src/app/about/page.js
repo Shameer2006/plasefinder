@@ -3,7 +3,7 @@ import { PageShell } from '@/app/components/SiteShell';
 
 export const metadata = {
   title: "About LostStreet — Who We Are & Why We Built This",
-  description: "LostStreet is a free street view geography game built by a passionate team in India. Launched in July 2026, it features 780,000+ real-world locations, 1v1 duels, and daily challenges — all completely free.",
+  description: "LostStreet is a free street view geography game built in India with 780,000+ real-world locations, 1v1 duels, and daily challenges — no sign-up.",
   alternates: { canonical: "https://www.loststreet.online/about" },
   keywords: [
     "loststreet", "about loststreet", "who made loststreet", "loststreet team", "loststreet india",

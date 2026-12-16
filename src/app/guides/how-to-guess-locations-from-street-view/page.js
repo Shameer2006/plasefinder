@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export const metadata = {
   title: "Guess Countries from Road Signs & Language | LostStreet",
-  description: "Drop into any random street view location and guess the country in under a minute using road sign hardware, bollards, utility poles, and language toponymy clues.",
+  description: "Guess any random Street View country in under a minute using road sign hardware, bollards, utility poles, and language toponymy clues.",
   alternates: { canonical: "https://www.loststreet.online/guides/how-to-guess-locations-from-street-view" },
   keywords: [
     "road sign guessing", "street view hardware clues", "bollards geoguessr", "holey poles mexico france",
