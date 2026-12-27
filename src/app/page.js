@@ -13,6 +13,7 @@ import { useToast } from './components/Toast';
 import { useGameToast } from './components/GameToast';
 import { sounds } from '@/lib/sounds';
 import HeroPanorama from './components/HeroPanorama';
+import WorldMapHero from './components/WorldMapHero';
 import CoinHUD from './components/CoinHUD';
 import { getUnreadCount } from '@/lib/notifications';
 import { prefetchLocations } from '@/lib/locationManager';
@@ -37,6 +38,10 @@ export default function Home() {
     soundEnabled, setSoundEnabled, initSounds, units, setUnits, mapType, setMapType,
     emotesEnabled, setEmotesEnabled, showDailyRewardOverlay, setShowDailyRewardOverlay
   } = useGameStore();
+  const storeCoins = useGameStore((s) => s.coins);
+  const storeHistoryLen = useGameStore((s) => s.gameHistory?.length || 0);
+  const [statsMounted, setStatsMounted] = useState(false);
+  useEffect(() => { setStatsMounted(true); }, []);
   const [isQueuing, setIsQueuing] = useState(false);
   const [queueSub, setQueueSub] = useState(null);
   const [queueType, setQueueType] = useState('unranked');
@@ -611,7 +616,7 @@ export default function Home() {
         </section>
       </noscript>
       {/* Live 360° Panorama Background Viewer */}
-      <HeroPanorama />
+      {(showSettings || showDifficulty || showMatchmaking) && <HeroPanorama />}
 
       {/* Searching overlay — shown while queue is active */}
       {isQueuing && !matchFoundData && (
@@ -888,8 +893,55 @@ export default function Home() {
       </header>
 
       {/* Main Content Area */}
-      <section className="container-padding home-content" style={{ position: 'relative', zIndex: 2, minHeight: 'calc(100dvh - 56px)', paddingTop: '74px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
+      <section className={(showSettings || showDifficulty || showMatchmaking) ? 'container-padding home-content' : 'home-content'} style={{ position: 'relative', zIndex: 2, minHeight: 'calc(100dvh - 56px)', paddingTop: (showSettings || showDifficulty || showMatchmaking) ? '74px' : 0, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', pointerEvents: 'none' }}>
 
+        {!(showSettings || showDifficulty || showMatchmaking) ? (
+          <WorldMapHero
+            handlers={{
+              onSingleplayer: () => { setPendingMode('CLASSIC'); setShowDifficulty(true); },
+              onEndlessMode: () => { setPendingMode('ENDLESS'); setShowDifficulty(true); },
+              onFlagGuesser: () => { setPendingMode('FLAG_GAME'); setShowDifficulty(true); },
+              onOutlineQuiz: () => setGameState('OUTLINE_GAME'),
+              onDailyChallenge: handleDailyChallenge,
+              onFindMatchClick: () => {
+                if (!user || user.isAnonymous) { openLoginModal('find_match'); return; }
+                setShowMatchmaking(true);
+              },
+              cancelMatchmaking,
+              onCreateParty: () => {
+                if (!user || user.isAnonymous) { openLoginModal('create_party'); return; }
+                handleCreateParty();
+              },
+              onJoinParty: () => {
+                if (!user || user.isAnonymous) { openLoginModal('join_party'); return; }
+                setShowJoinModal(true);
+              },
+              onLeaderboard: () => {
+                if (!user || user.isAnonymous) { openLoginModal('leaderboard'); return; }
+                window.location.href = '/leaderboard';
+              },
+              onGuides: handleGuides,
+            }}
+            playedToday={playedToday}
+            streak={streak}
+            isQueuing={isQueuing}
+            onSettings={() => setShowSettings(true)}
+            stats={{
+              gamesPlayed: statsMounted ? Math.max(userProfile?.gamesPlayed || 0, storeHistoryLen) : 0,
+              streak: statsMounted ? Math.max(streak || 0, userProfile?.loginStreak || 0) : 0,
+              coins: statsMounted ? (storeCoins ?? 0) : 0,
+            }}
+            notificationsPanel={showNotifications ? (
+              <div style={{ position: 'absolute', top: 70, right: 16, width: 'min(420px, calc(100vw - 32px))', zIndex: 20, color: 'white' }}>
+                <NotificationsPanel
+                  onClose={() => setShowNotifications(false)}
+                  onOpenDailyRewards={() => setShowDailyRewardOverlay(true)}
+                  onNavigate={(url) => window.location.href = url}
+                />
+              </div>
+            ) : null}
+          />
+        ) : (
         <div className="home-main-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '20px', flex: 1, pointerEvents: 'none' }}>
 
           {/* Left Column Menu */}
@@ -1047,6 +1099,7 @@ export default function Home() {
             </aside>
           )}
         </div>
+        )}
 
       </section>
 
