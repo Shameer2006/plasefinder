@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { H2 as XH2, H3 as XH3, P as XP, UL as XUL, DataTable as XTable, Callout as XCallout } from '@/app/components/BlogArticle';
 
 export const metadata = {
   title: 'Identify European Countries in Street View | LostStreet',
@@ -207,6 +208,89 @@ export default function ArticlePage() {
             </ul>
 
             
+            
+            <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '2.5rem 0' }} />
+
+            <XH2>Step 1: driving side and alphabet</XH2>
+            <XP>
+              Almost all of Europe drives on the right. The exceptions are the United Kingdom, Ireland, Malta and Cyprus, which drive on the left. If you see left-hand traffic in a European scene, you have already cut the list to four countries.
+            </XP>
+            <XP>
+              The alphabet is the next filter. Most of Europe uses Latin letters. Cyrillic appears in Russia, Ukraine, Belarus, Bulgaria, Serbia, North Macedonia, and in parts of Bosnia and Montenegro. Greek letters point to Greece and Cyprus.
+            </XP>
+
+            <XH2>Step 2: language families</XH2>
+            <XUL>
+              <li><strong>Romance</strong> (French, Italian, Spanish, Portuguese, Romanian): words ending in -o, -a and -ción or -zione.</li>
+              <li><strong>Germanic</strong> (German, Dutch, Swedish, Danish, Norwegian): long compound words, and endings like -straße, -straat, -gatan, -vej.</li>
+              <li><strong>Slavic</strong> (Polish, Czech, Slovak, Slovenian, Croatian, Serbian, Bulgarian, Russian): many consonant clusters, and the hooked letters č, š and ž.</li>
+              <li><strong>Uralic</strong> (Finnish, Estonian, Hungarian): double vowels and consonants such as kk and aa, and no resemblance to neighbouring languages.</li>
+              <li><strong>Baltic</strong> (Lithuanian, Latvian): endings in -s and -is, with accents such as ė, ų and ā.</li>
+            </XUL>
+
+            <XH2>Special letters cheat sheet</XH2>
+            <XTable
+              headers={['Letter', 'Where it points']}
+              rows={[
+                ['ß', 'German (Germany, Austria)'],
+                ['å', 'Swedish, Norwegian, Danish, Finnish'],
+                ['ø', 'Norwegian, Danish'],
+                ['ä and ö', 'German, Swedish, Finnish, Estonian'],
+                ['ü', 'German, Hungarian, Estonian'],
+                ['ñ', 'Spanish'],
+                ['ç', 'French, Portuguese'],
+                ['ã and õ', 'Portuguese'],
+                ['ł', 'Polish'],
+                ['ő and ű', 'Hungarian'],
+                ['ě, ř and ů', 'Czech'],
+                ['ș and ț', 'Romanian'],
+                ['ð and þ', 'Icelandic'],
+              ]}
+              caption="One special letter is often enough to settle a whole region."
+            />
+
+            <XH2>Step 3: licence plates</XH2>
+            <XP>
+              Most EU countries use plates with a blue strip on the left carrying the circle of stars and a country code, such as D for Germany, F for France, PL for Poland or NL for the Netherlands. Dutch plates are yellow. The United Kingdom uses its own format, with a white front plate and a yellow rear plate. Switzerland and Russia do not use the EU blue strip.
+            </XP>
+
+            <XH2>Look-alike groups and how to separate them</XH2>
+            <XH3>Germany, Austria and Switzerland</XH3>
+            <XP>
+              All three use German. Switzerland is the odd one: multilingual signage (German, French, Italian), the CH code, and extremely tidy roadsides. Austria has more mountain scenery with German-language signs, and Germany is the largest and most varied.
+            </XP>
+            <XH3>Netherlands and Belgium</XH3>
+            <XP>
+              Dutch appears in both countries. French or German signs next to the Dutch mean Belgium. Dense cycling infrastructure, flat polders and yellow plates point to the Netherlands.
+            </XP>
+            <XH3>Czechia and Slovakia</XH3>
+            <XP>
+              The languages are close. Czech uses ě, ř and ů; Slovak uses ô, ä and ĺ. Slovakia is generally more mountainous and rural.
+            </XP>
+            <XH3>Sweden, Norway and Denmark</XH3>
+            <XP>
+              Danish and Norwegian use ø, while Swedish uses ö. Street names also differ: <em>gatan</em> and <em>vägen</em> in Sweden, <em>gata</em> and <em>veien</em> in Norway, <em>gade</em> and <em>vej</em> in Denmark. Denmark is flat and heavily farmed, Norway is mountainous with fjords, and Sweden has vast forests.
+            </XP>
+            <XH3>Russia, Ukraine and Belarus</XH3>
+            <XP>
+              All three use Cyrillic. Ukrainian has the letters і, ї, є and ґ, while Russian uses ы, э and ъ. Belarusian shares features of both, and signs may appear in two languages.
+            </XP>
+            <XH3>Serbia, Croatia and Bosnia</XH3>
+            <XP>
+              Croatia uses only the Latin alphabet. Serbia mixes Latin and Cyrillic, often on the same sign. Bosnia and Herzegovina also shows both alphabets, depending on the region.
+            </XP>
+
+            <XCallout title="Europe rewards precision">
+              Distances in Europe are short, so a correct country is worth almost the maximum score. With a modest effort on language and alphabet, you can regularly reach 4,500 points or more on a European round.
+            </XCallout>
+
+            <XH2>Practice routine</XH2>
+            <XUL>
+              <li>Play a Europe-only game and name the language of every sign before placing the pin.</li>
+              <li>Memorise one pair of look-alike countries per day, such as Czechia and Slovakia.</li>
+              <li>Learn the special letters table until you can name a country from a single character.</li>
+            </XUL>
+
             {/* ── RELATED GUIDES ─────────────────────────────────────────── */}
             <div style={{ marginTop: '3rem', borderTop: '1px solid #e5e7eb', paddingTop: '2rem', paddingBottom: '1rem' }}>
               <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111827', marginBottom: '1.25rem' }}>Continue Learning</h3>

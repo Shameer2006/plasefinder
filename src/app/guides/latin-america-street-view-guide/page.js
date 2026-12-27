@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { H2 as XH2, H3 as XH3, P as XP, UL as XUL, DataTable as XTable, Callout as XCallout } from '@/app/components/BlogArticle';
 
 export const metadata = {
   title: "Latin America Street View Guide (2026) | LostStreet",
@@ -249,6 +250,57 @@ export default function LatinAmericaGuidePage() {
                 </tbody>
               </table>
             </div>
+
+            
+            <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '2.5rem 0' }} />
+
+            <XH2>Step 1: language, and the word on the stop sign</XH2>
+            <XP>
+              Brazil speaks Portuguese and almost everywhere else in mainland Latin America speaks Spanish, so Portuguese words, with letters like ã, õ and ç, settle Brazil immediately. French is spoken in French Guiana, Dutch in Suriname and English in Guyana, though these countries appear rarely.
+            </XP>
+            <XP>
+              Stop signs are a useful tiebreaker. Mexico and much of Central America use <em>ALTO</em>, while many South American countries, including Argentina, Chile, Colombia, Peru and Brazil, use <em>PARE</em>. Check the specific country, but this one word can separate Mexico from its southern neighbours.
+            </XP>
+
+            <XH2>Step 2: terrain and climate</XH2>
+            <XUL>
+              <li><strong>Andes:</strong> Colombia, Ecuador, Peru, Bolivia, Chile and Argentina all share the mountains, so use other clues to pick among them.</li>
+              <li><strong>Altiplano:</strong> the high, cold plateau of Bolivia and southern Peru, with sparse vegetation and wide skies.</li>
+              <li><strong>Amazon:</strong> dense lowland rainforest in Brazil, Peru, Colombia, Ecuador and Bolivia.</li>
+              <li><strong>Atacama:</strong> an extremely dry desert in northern Chile and southern Peru.</li>
+              <li><strong>Pampas:</strong> flat, green grassland across central Argentina and Uruguay.</li>
+              <li><strong>Patagonia:</strong> windswept steppe and lakes in southern Argentina and Chile.</li>
+              <li><strong>Mexico:</strong> northern desert, central highlands and the flat, forested limestone Yucatán Peninsula.</li>
+            </XUL>
+
+            <XH2>Step 3: licence plates</XH2>
+            <XP>
+              Argentina, Brazil, Paraguay and Uruguay have adopted the Mercosur plate design, which carries a blue band across the top with the country name and the bloc&apos;s emblem. Colombian plates are yellow. Chilean plates are white with dark lettering. In Mexico, the plate design depends on the state.
+            </XP>
+
+            <XH2>The Andean group: Colombia, Ecuador, Peru and Bolivia</XH2>
+            <XUL>
+              <li><strong>Colombia:</strong> yellow plates, motorbikes everywhere, lush mountain slopes. Prices use the peso.</li>
+              <li><strong>Ecuador:</strong> uses the US dollar, so prices on shop signs appear with a dollar sign. Compact, mountainous and green.</li>
+              <li><strong>Peru:</strong> mototaxis, desert coast and Quechua communities in the highlands.</li>
+              <li><strong>Bolivia:</strong> high-altitude scenery and women in bowler hats and layered skirts, strongly associated with the highlands.</li>
+            </XUL>
+
+            <XH2>Central America and the Caribbean</XH2>
+            <XP>
+              Coverage here is patchier than in South America. Costa Rica and Panama are tropical and Spanish-speaking; Panama uses the US dollar and Costa Rica its own colón. Puerto Rico mixes Spanish and English on US-style signs and highways. The Dominican Republic is Spanish-speaking with dense motorbike and minibus traffic.
+            </XP>
+
+            <XCallout title="Pin placement tip">
+              South America is tall, not wide. If you are torn between two neighbours, such as Chile and Argentina, a pin on the border region will usually score well, but the Andes are narrow: a pin that is slightly too far east or west can easily land in the wrong country without costing many points.
+            </XCallout>
+
+            <XH2>Practice routine</XH2>
+            <XUL>
+              <li>Play a Latin America game and, before each pin, state the language, the stop-sign word and the terrain.</li>
+              <li>Focus on the Andean group for one session, using plates and currency to separate countries.</li>
+              <li>Review the cheat sheet table above after each game.</li>
+            </XUL>
 
             {/* Author Bio Box */}
             <div style={{

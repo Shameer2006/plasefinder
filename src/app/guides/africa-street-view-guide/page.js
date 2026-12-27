@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { H2 as XH2, H3 as XH3, P as XP, UL as XUL, DataTable as XTable, Callout as XCallout } from '@/app/components/BlogArticle';
 
 export const metadata = {
   title: 'African Countries with Street View: Full Guide (2026)',
@@ -176,7 +177,7 @@ export default function ArticlePage() {
             </ul>
 
             <h2 style={headingStyle}>West Africa</h2>
-            <p><strong>Countries with Street View coverage:</strong> Nigeria, Ghana, Senegal, Ivory Coast, Cameroon, Togo, Benin.</p>
+            <p><strong>Countries with official coverage:</strong> Nigeria, Ghana and Senegal. Ivory Coast, Cameroon, Togo and Benin are included here for general identification only, because official coverage there is limited or absent.</p>
             <p><strong>Language clues:</strong> English (Nigeria, Ghana), French (Senegal, Ivory Coast, Cameroon, Togo, Benin).</p>
             <ul style={listStyle}>
               <li><strong>Ghana:</strong> The Google car has distinctive black tape on the roof rack. English signage. Green, gold, and red flag with a black star.</li>
@@ -186,7 +187,7 @@ export default function ArticlePage() {
             </ul>
 
             <h2 style={headingStyle}>East Africa</h2>
-            <p><strong>Countries with Street View coverage:</strong> Kenya, Tanzania, Uganda, Ethiopia, Rwanda.</p>
+            <p><strong>Countries with official coverage:</strong> Kenya, Uganda and Rwanda. Tanzania and Ethiopia are included for general identification only.</p>
             <ul style={listStyle}>
               <li><strong>Kenya:</strong> Left-hand traffic. The Google car has a black snorkel on the front right. English and Swahili signage. Red, green, black, and white flag.</li>
               <li><strong>Tanzania:</strong> Left-hand traffic. Similar to Kenya but generally less developed road infrastructure. Blue, black, green flag with yellow stripes.</li>
@@ -195,16 +196,16 @@ export default function ArticlePage() {
             </ul>
 
             <h2 style={headingStyle}>Southern Africa</h2>
-            <p><strong>Countries with Street View coverage:</strong> South Africa, Botswana, Namibia, Zimbabwe, Mozambique, Madagascar.</p>
+            <p><strong>Countries with official coverage:</strong> South Africa, Botswana, Lesotho, Eswatini, Namibia (more recent coverage) and Madagascar. Zimbabwe and Mozambique are included for general identification only.</p>
             <ul style={listStyle}>
               <li><strong>South Africa:</strong> Left-hand traffic. English signage (plus Afrikaans, Zulu, Xhosa). Very modern road infrastructure. Yellow and black chevron bollards. Distinctive green highway signs.</li>
               <li><strong>Botswana:</strong> Left-hand traffic. Very flat, dry Kalahari landscape. English signage. Light blue, black, white flag.</li>
-              <li><strong>Namibia:</strong> Right-hand traffic (former German colony). German and English signage. Very arid, desert landscape. Red, blue, green flag with a sun.</li>
+              <li><strong>Namibia:</strong> Left-hand traffic. German place names survive from the colonial era, alongside English signage. Very arid, desert landscape. Red, blue, green flag with a sun.</li>
               <li><strong>Madagascar:</strong> Right-hand traffic. French signage. Unique red laterite roads. Distinctive baobab trees. Red and white flag.</li>
             </ul>
 
             <h2 style={headingStyle}>North Africa</h2>
-            <p><strong>Countries with Street View coverage:</strong> Morocco, Tunisia, Egypt.</p>
+            <p><strong>Countries with official coverage:</strong> Tunisia. Morocco and Egypt are included for general identification only, and appear in games only when unofficial imagery is allowed.</p>
             <ul style={listStyle}>
               <li><strong>Morocco:</strong> Arabic and French signage. Red flag with a green star. Distinctive Islamic architecture. Atlas Mountains visible in background.</li>
               <li><strong>Tunisia:</strong> Arabic and French signage. Red and white flag with crescent and star. More Mediterranean feel than Morocco.</li>
@@ -212,6 +213,95 @@ export default function ArticlePage() {
             </ul>
 
             
+            
+            <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '2.5rem 0' }} />
+
+            <XH2>Which African countries have official coverage?</XH2>
+            <XP>
+              Official Street View coverage in Africa is much thinner than in Europe or the Americas. That is good news for a player: the list of likely answers is short. In most geography games you will only meet the countries in the table below. Others can appear only when a game deliberately includes unofficial photo spheres, so read the rules of the mode you are playing.
+            </XP>
+            <XTable
+              headers={['Region', 'Countries with official coverage', 'Traffic']}
+              rows={[
+                ['Southern Africa', 'South Africa, Botswana, Lesotho, Eswatini, Namibia (newer coverage)', 'Left'],
+                ['East Africa', 'Kenya, Uganda', 'Left'],
+                ['East Africa', 'Rwanda', 'Right'],
+                ['West Africa', 'Ghana, Nigeria, Senegal', 'Right'],
+                ['North Africa', 'Tunisia', 'Right'],
+                ['Indian Ocean and islands', 'Madagascar (limited), São Tomé and Príncipe (limited)', 'Right'],
+              ]}
+              caption="Based on publicly documented Street View coverage. Google adds and refreshes coverage over time."
+            />
+
+            <XH2>Step 1: use the driving side</XH2>
+            <XP>
+              Traffic direction splits the list almost in half. In the continent&apos;s official coverage, Kenya, Uganda, South Africa, Botswana, Namibia, Lesotho and Eswatini drive on the left. Ghana, Nigeria, Senegal, Tunisia, Rwanda and Madagascar drive on the right. Combine that with the language on signs and you can often narrow the answer to two countries in a few seconds.
+            </XP>
+            <XTable
+              headers={['If you see…', 'Think first of…']}
+              rows={[
+                ['Left-hand traffic, English signs, red dust and green hills', 'Kenya or Uganda'],
+                ['Left-hand traffic, flat dry scrub or desert', 'Botswana or Namibia'],
+                ['Left-hand traffic, well-maintained roads, mixed languages', 'South Africa'],
+                ['Left-hand traffic, high mountains and grassland', 'Lesotho'],
+                ['Right-hand traffic, English signs', 'Ghana or Nigeria'],
+                ['Right-hand traffic, French signs, sandy and dry', 'Senegal'],
+                ['Right-hand traffic, French and Arabic signs', 'Tunisia'],
+                ['Right-hand traffic, steep green hills, very tidy roadsides', 'Rwanda'],
+              ]}
+            />
+
+            <XH2>Step 2: look at the camera car</XH2>
+            <XP>
+              Several African countries are easy to recognise from the vehicle that carried the camera, because the car or its roof rack is visible at the edge of the picture.
+            </XP>
+            <XUL>
+              <li><strong>Kenya:</strong> older coverage shows a snorkel on the front of the car. Newer coverage, collected since 2022, uses a different vehicle, and the snorkel and antenna may or may not appear, so a missing snorkel does not rule Kenya out.</li>
+              <li><strong>Ghana:</strong> black tape on the roof rack is the classic marker.</li>
+              <li><strong>Nigeria:</strong> a follow car or escort vehicle is visible in many locations, and the car itself comes in several variants.</li>
+              <li><strong>South Africa:</strong> newer coverage shows a sky-blue car, while older coverage shows the typical older camera.</li>
+            </XUL>
+            <XCallout title="Treat camera clues as evidence, not proof">
+              Camera cars change with every collection year. Use these details to confirm a guess you already have from traffic side, language and landscape, not to make one from nothing.
+            </XCallout>
+
+            <XH2>Telling look-alike neighbours apart</XH2>
+            <XH3>Kenya or Uganda</XH3>
+            <XP>
+              Both drive on the left and share red soil and highland farmland. Swahili words such as <em>duka</em> (shop) and <em>polisi</em> (police) are more common in Kenya. Check the vehicle too: the Kenya snorkel is a strong hint, while Uganda&apos;s coverage has its own recognisable look.
+            </XP>
+            <XH3>Ghana or Nigeria</XH3>
+            <XP>
+              Both use English signs and drive on the right. Look for the Ghana roof-rack tape, then for escort vehicles and very dense urban traffic, which point towards Nigeria. In a southern forest landscape without other clues, Ghana is often the safer guess, since Nigeria&apos;s coverage is more limited and concentrated on major roads and cities.
+            </XP>
+            <XH3>Botswana or Namibia</XH3>
+            <XP>
+              Both are left-hand, dry and sparsely populated. German-sounding place names and street names are a strong sign of Namibia. Without them, the odds favour Botswana because its coverage is far more extensive.
+            </XP>
+            <XH3>Lesotho or Eswatini</XH3>
+            <XP>
+              Lesotho is high, treeless and mountainous throughout, with grassland, stone houses and blankets worn by herders. Eswatini is lower, greener and more wooded, with more varied lowland scenery.
+            </XP>
+            <XH3>Senegal or Tunisia</XH3>
+            <XP>
+              Both show French on signs. Arabic script beside the French means Tunisia, with olive groves and Mediterranean towns. A sandy, flat Sahel landscape with baobab trees and Wolof words points to Senegal.
+            </XP>
+
+            <XH2>Common mistakes</XH2>
+            <XUL>
+              <li><strong>Treating the whole continent as desert.</strong> Much of the covered area is green highland, savanna or forest.</li>
+              <li><strong>Guessing countries without coverage.</strong> A pin in Egypt or Morocco will rarely be right in a game limited to official imagery.</li>
+              <li><strong>Relying on red soil alone.</strong> Red laterite appears across East, West and Southern Africa.</li>
+              <li><strong>Placing a hedge pin in the middle of the continent.</strong> When unsure, commit to the country with the most coverage that fits the clues. South Africa has by far the most extensive road coverage, so an unmarked southern-African scene is most often South Africa.</li>
+            </XUL>
+
+            <XH2>A five-minute practice routine</XH2>
+            <XUL>
+              <li>Play one Classic game with the Africa filter and, before every pin, say aloud the traffic side, the language and the landscape.</li>
+              <li>After each round, look at the true location and write down the one clue you missed.</li>
+              <li>Repeat until traffic side and language become automatic, then add camera-car clues.</li>
+            </XUL>
+
             {/* ── RELATED GUIDES ─────────────────────────────────────────── */}
             <div style={{ marginTop: '3rem', borderTop: '1px solid #e5e7eb', paddingTop: '2rem', paddingBottom: '1rem' }}>
               <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111827', marginBottom: '1.25rem' }}>Continue Learning</h3>

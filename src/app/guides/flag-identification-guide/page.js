@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { H2 as XH2, H3 as XH3, P as XP, UL as XUL, DataTable as XTable, Callout as XCallout } from '@/app/components/BlogArticle';
 
 export const metadata = {
   title: 'World Flag Guide — Identify Any Country Flag | LostStreet',
@@ -232,6 +233,61 @@ export default function ArticlePage() {
             </p>
 
             
+            
+            <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '2.5rem 0' }} />
+
+            <XH2>Flag families: patterns that repeat</XH2>
+            <XP>
+              Flags are easier to learn once you notice that countries borrow designs from each other. Group them by family and you only have to learn the differences.
+            </XP>
+            <XUL>
+              <li><strong>Nordic cross:</strong> Denmark (white cross on red), Sweden (yellow cross on blue), Norway (blue cross with white edge on red), Finland (blue cross on white) and Iceland (red cross with white edge on blue).</li>
+              <li><strong>Pan-African colours:</strong> green, yellow and red appear in Senegal, Mali, Guinea, Ghana, Cameroon and others.</li>
+              <li><strong>Pan-Arab colours:</strong> red, white, black and green appear in Egypt, Iraq, Syria, Jordan, Sudan, Yemen and others.</li>
+              <li><strong>Pan-Slavic colours:</strong> white, blue and red appear in Russia, Slovakia, Slovenia, Serbia and Croatia.</li>
+              <li><strong>Gran Colombia:</strong> yellow, blue and red horizontal stripes in Colombia, Ecuador and Venezuela.</li>
+            </XUL>
+
+            <XH2>The look-alike pairs that trip everyone up</XH2>
+            <XTable
+              headers={['Pair', 'How to tell them apart']}
+              rows={[
+                ['Romania and Chad', 'Both are vertical blue, yellow and red. Chad\u2019s blue is slightly darker than Romania\u2019s.'],
+                ['Ireland and Ivory Coast', 'Both are green, white and orange verticals, but in mirror order. Ireland has green at the hoist, Ivory Coast has orange.'],
+                ['Indonesia and Monaco', 'Both are red over white. Indonesia\u2019s flag is longer (2:3); Monaco\u2019s is nearly square (4:5).'],
+                ['Australia and New Zealand', 'New Zealand has four red stars with white borders; Australia has six white stars, including a large Commonwealth star.'],
+                ['Colombia, Ecuador and Venezuela', 'Colombia has no emblem; Ecuador has a coat of arms in the centre; Venezuela has an arc of stars.'],
+                ['Mali and Guinea', 'Both are green, yellow and red verticals, in opposite order. Mali is green at the hoist; Guinea is red.'],
+                ['Senegal and Mali', 'Senegal adds a green star in the yellow band; Mali has no emblem.'],
+                ['Netherlands and Luxembourg', 'Luxembourg\u2019s blue is lighter and its flag is longer.'],
+                ['Chad, Romania and Andorra', 'Andorra adds a coat of arms in the centre of the yellow band.'],
+              ]}
+            />
+
+            <XH2>Three tricks for remembering</XH2>
+            <XH3>1. Learn in small regional groups</XH3>
+            <XP>
+              Study ten flags at a time from one region instead of all 196 together. Neighbouring countries share colour families, so contrast within a group is what you actually need.
+            </XP>
+            <XH3>2. Attach a hook to each flag</XH3>
+            <XP>
+              Give every flag one memorable detail: Nepal is the only non-rectangular national flag, Canada has a maple leaf, Mexico an eagle on a cactus, Cyprus a map of the island, and Brazil a blue globe with a motto. One hook is usually enough.
+            </XP>
+            <XH3>3. Use spaced repetition</XH3>
+            <XP>
+              Revisit flags you got wrong after a day, then three days, then a week. Short and frequent beats long and rare. A ten-minute Flag Guesser session each day does more than one long session a week.
+            </XP>
+
+            <XH2>Which Flag Guesser mode should you use?</XH2>
+            <XTable
+              headers={['Mode', 'Best for']}
+              rows={[
+                ['Easy (four choices)', 'Learning new flags and building a first mental catalogue'],
+                ['Medium (choices, then map pin)', 'Linking each flag to a location in the world'],
+                ['Hard (map pin only)', 'Checking that you can recall flag and place without any hints'],
+              ]}
+            />
+
             {/* ── RELATED GUIDES ─────────────────────────────────────────── */}
             <div style={{ marginTop: '3rem', borderTop: '1px solid #e5e7eb', paddingTop: '2rem', paddingBottom: '1rem' }}>
               <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111827', marginBottom: '1.25rem' }}>Continue Learning</h3>

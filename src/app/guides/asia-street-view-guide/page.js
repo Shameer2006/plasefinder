@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { H2 as XH2, H3 as XH3, P as XP, UL as XUL, DataTable as XTable, Callout as XCallout } from '@/app/components/BlogArticle';
 
 export const metadata = {
   title: 'Identify Asian Countries in Street View (2026) | LostStreet',
@@ -215,7 +216,7 @@ export default function ArticlePage() {
             </ul>
 
             <h2 style={headingStyle}>Central Asia</h2>
-            <p>Kazakhstan, Kyrgyzstan, Uzbekistan, and Tajikistan all use Cyrillic script and share Soviet-era infrastructure. Key differentiators:</p>
+            <p>Kazakhstan, Kyrgyzstan and Tajikistan all use Cyrillic script and share Soviet-era infrastructure, while Uzbekistan now uses a mix of Latin and Cyrillic. Of the Central Asian countries, Kazakhstan (full coverage added in 2024) and Kyrgyzstan have official Street View. Key differentiators:</p>
             <ul style={listStyle}>
               <li><strong>Kazakhstan:</strong> Flatter terrain, more industrialised, better road quality due to oil wealth.</li>
               <li><strong>Kyrgyzstan:</strong> Very mountainous — dramatic peaks visible in the background.</li>
@@ -223,6 +224,85 @@ export default function ArticlePage() {
             </ul>
 
             
+            
+            <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '2.5rem 0' }} />
+
+            <XH2>Where Asia has official coverage</XH2>
+            <XP>
+              Asia is the least evenly covered continent in Street View. Some countries are mapped almost completely, some only in cities and tourist sites, and some not at all. Knowing which is which keeps you from placing pins where a game can never send you.
+            </XP>
+            <XTable
+              headers={['Region', 'Main official coverage', 'Traffic']}
+              rows={[
+                ['East Asia', 'Japan, South Korea, Taiwan, Hong Kong, Macau', 'Japan, Hong Kong, Macau left; South Korea, Taiwan right'],
+                ['Southeast Asia', 'Thailand, Malaysia, Singapore, Indonesia, Philippines, Cambodia, Laos', 'Thailand, Malaysia, Singapore, Indonesia left; Philippines, Cambodia, Laos right'],
+                ['South Asia', 'India, Bangladesh, Sri Lanka, Bhutan', 'All left'],
+                ['Central and North Asia', 'Mongolia, Kyrgyzstan, Kazakhstan, Russia', 'All right'],
+                ['West Asia', 'Israel, Jordan, Lebanon, United Arab Emirates, Turkey', 'All right'],
+              ]}
+              caption="Mainland China has official imagery only at selected tourist sites, so it rarely appears in road-based games."
+            />
+
+            <XH2>Step 1: the script on the signs</XH2>
+            <XP>
+              Asia has more writing systems than any other continent, which makes script the fastest filter. Learn to recognise these at a glance.
+            </XP>
+            <XTable
+              headers={['Script', 'Where you will see it', 'How to spot it']}
+              rows={[
+                ['Japanese (kanji and kana)', 'Japan', 'Chinese-style characters mixed with simple curved and angular syllable signs'],
+                ['Hangul', 'South Korea', 'Neat circles, short lines and boxes stacked into square blocks'],
+                ['Traditional Chinese', 'Taiwan, Hong Kong, Macau', 'Dense characters with no kana mixed in'],
+                ['Thai', 'Thailand', 'Rounded letters with many loops and small heads'],
+                ['Khmer', 'Cambodia', 'Ornate, with stacked and subscript forms'],
+                ['Lao', 'Laos', 'Related to Thai but simpler and more rounded'],
+                ['Devanagari', 'India (Hindi), Nepal', 'A continuous horizontal line along the top of the letters'],
+                ['Bengali', 'Bangladesh, eastern India', 'Similar to Devanagari but with a curved top line and different shapes'],
+                ['Sinhala and Tamil', 'Sri Lanka', 'Round Sinhala letters beside angular Tamil'],
+                ['Cyrillic', 'Mongolia, Kyrgyzstan, Kazakhstan, Russia', 'Letters like И, Я, Ж and Ш'],
+                ['Latin with local words', 'Indonesia, Malaysia, Philippines, Singapore', 'Ordinary letters; the language tells you the country'],
+                ['Hebrew and Arabic', 'Israel, Jordan, Lebanon, UAE', 'Right-to-left lines; Hebrew has square letters, Arabic is joined and flowing'],
+              ]}
+            />
+
+            <XH2>Step 2: the driving side</XH2>
+            <XP>
+              Within Southeast Asia in particular, traffic side separates countries that look alike. Thailand, Malaysia, Singapore and Indonesia drive on the left; Cambodia, Laos, the Philippines, Taiwan and South Korea drive on the right. Across South Asia every country in the table drives on the left, and across Central Asia and Russia they all drive on the right.
+            </XP>
+
+            <XH2>Look-alike groups and how to separate them</XH2>
+            <XH3>Thailand, Cambodia and Laos</XH3>
+            <XP>
+              Check the script first, then the traffic side. Thailand drives on the left, while Cambodia and Laos drive on the right. Laos is the most rural and mountainous of the three, with quieter roads and less commercial signage.
+            </XP>
+            <XH3>Malaysia and Indonesia</XH3>
+            <XP>
+              The languages are close, and both drive on the left. Fuel brands help: Petronas is a Malaysian company, and Pertamina is Indonesian. Heavy motorbike traffic, narrow village roads and the sheer density of people point to Indonesia, while Malaysian highways and tolled expressways are generally more developed.
+            </XP>
+            <XH3>Japan and South Korea</XH3>
+            <XP>
+              Japan drives on the left and South Korea on the right. Korean blocks of Hangul look geometric and spaced out compared with the mixed look of Japanese text.
+            </XP>
+            <XH3>Mongolia, Kyrgyzstan and Kazakhstan</XH3>
+            <XP>
+              All three use Cyrillic and drive on the right, so terrain decides. Mongolia is open steppe with very few buildings, herds of animals and ger tents. Kyrgyzstan has steep mountains close to the road. Kazakhstan is the flattest and most spread out, with long straight highways and signs often in both Kazakh and Russian.
+            </XP>
+            <XH3>India, Bangladesh and Sri Lanka</XH3>
+            <XP>
+              All drive on the left. Devanagari and Tamil point towards India, Bengali towards Bangladesh (or eastern India), and the combination of Sinhala and Tamil is the signature of Sri Lanka. Lush green flat deltas and many rivers are typical of Bangladesh.
+            </XP>
+
+            <XCallout title="Hedging in Asia">
+              Distances are large and countries are widely spread, so a wrong country can cost thousands of points. If you can only narrow a scene down to a region, such as the Indian subcontinent or mainland Southeast Asia, place your pin in the most densely covered part of that region rather than the geographic centre.
+            </XCallout>
+
+            <XH2>Practice routine</XH2>
+            <XUL>
+              <li>Spend one session on script recognition only: ignore everything else and name the script in each round.</li>
+              <li>Add traffic side as a second filter in your next session.</li>
+              <li>Finish with a Southeast Asia game and write down which pair you confused most often.</li>
+            </XUL>
+
             {/* ── RELATED GUIDES ─────────────────────────────────────────── */}
             <div style={{ marginTop: '3rem', borderTop: '1px solid #e5e7eb', paddingTop: '2rem', paddingBottom: '1rem' }}>
               <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111827', marginBottom: '1.25rem' }}>Continue Learning</h3>

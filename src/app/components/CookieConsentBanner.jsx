@@ -12,8 +12,8 @@ export default function CookieConsentBanner() {
   const [showPreferences, setShowPreferences] = useState(false);
   const [preferences, setPreferences] = useState({
     essential: true, // Always required for game session, streak & Firebase auth
-    analytics: true,
-    advertising: true,
+    analytics: false, // Non-essential categories are opt-in (no pre-ticked boxes)
+    advertising: false,
   });
 
   const applyGtagConsent = (consentSettings) => {

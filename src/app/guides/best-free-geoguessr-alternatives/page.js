@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { H2 as XH2, H3 as XH3, P as XP, UL as XUL, DataTable as XTable, Callout as XCallout } from '@/app/components/BlogArticle';
 
 export const metadata = {
   title: "Best Free GeoGuessr Alternatives (2026, No Paywall)",
@@ -258,6 +259,51 @@ export default function ArticlePage() {
             </p>
 
             
+            
+            <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '2.5rem 0' }} />
+
+            <XH2>How to choose a geography game</XH2>
+            <XP>
+              Free geography games differ in ways that matter more than their names. Before you commit to one, check these points. Features and limits change often, so confirm them on each site rather than relying on any list, including this one.
+            </XP>
+            <XTable
+              headers={['Question', 'Why it matters']}
+              rows={[
+                ['Is there a daily play limit?', 'Some free tiers allow only a few rounds or games per day before asking for payment.'],
+                ['Do you need an account to play?', 'An account gate adds friction, and it affects how much personal data the site collects.'],
+                ['What does the location pool look like?', 'Curated pools tend to give varied, playable rounds; fully random ones can land on empty roads.'],
+                ['Are there multiplayer modes?', 'Duels and party lobbies are the difference between a solo quiz and a game you play with friends.'],
+                ['Does it work well on a phone?', 'Many players use mobile, so map controls and buttons need to be touch friendly.'],
+                ['How intrusive are ads?', 'Games that cover the screen with ads break concentration in a timed round.'],
+              ]}
+            />
+
+            <XH2>Three kinds of geography game</XH2>
+            <XH3>Panorama guessers</XH3>
+            <XP>
+              You are dropped into a 360-degree street scene and must place a pin on a map. These test a wide range of skills: language, vegetation, road markings and architecture. LostStreet is in this group.
+            </XP>
+            <XH3>Flag and map quizzes</XH3>
+            <XP>
+              Quick recall games for flags, capitals and borders. They are the best way to build a base of facts, and they take only a few minutes per session.
+            </XP>
+            <XH3>Outline and shape quizzes</XH3>
+            <XP>
+              You identify countries from their silhouettes. They train spatial memory, and LostStreet offers a separate Outline Guesser for this.
+            </XP>
+
+            <XH2>Which type of player are you?</XH2>
+            <XUL>
+              <li><strong>Just curious:</strong> choose a game that needs no account and no setup, so you can try a few rounds in under a minute.</li>
+              <li><strong>Competitive:</strong> look for ranked modes and a visible rating. In LostStreet, ranked duels use a 5,000 HP system where the score difference is damage.</li>
+              <li><strong>Playing with friends:</strong> party lobbies with a share code are the easiest way to play together. LostStreet lobbies hold up to 20 players.</li>
+              <li><strong>Learning for school or fun:</strong> combine a panorama game with a flag or outline quiz, and read a few of the guides on this site.</li>
+            </XUL>
+
+            <XCallout title="A note on fairness">
+              We run LostStreet, so we are not a neutral reviewer. Use this guide as a checklist and try two or three games yourself. The best one is the one that keeps you playing and learning.
+            </XCallout>
+
             {/* ── RELATED GUIDES ─────────────────────────────────────────── */}
             <div style={{ marginTop: '3rem', borderTop: '1px solid #e5e7eb', paddingTop: '2rem', paddingBottom: '1rem' }}>
               <h3 style={{ fontSize: '1.4rem', fontWeight: 800, color: '#111827', marginBottom: '1.25rem' }}>Continue Learning</h3>
