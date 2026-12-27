@@ -24,6 +24,38 @@ export const metadata = {
 
 const BASELINE_POSTS = [
   {
+    title: "How LostStreet Scoring Works: The Math Behind a 5,000-Point Guess",
+    slug: "how-loststreet-scoring-works",
+    desc: "The exact distance-to-points formula, a full lookup table, and what the scoring curve says about when to commit to a guess.",
+    date: "December 26, 2026",
+    readTime: "9 min read",
+    image: "/blog-loststreet-logo.png"
+  },
+  {
+    title: "Ranked Duels Explained: HP, Damage, Matchmaking and Rating",
+    slug: "ranked-duels-explained",
+    desc: "How 5,000 HP duels work, why the score difference is damage, how the queue and bot fallback behave, and how rating changes.",
+    date: "December 27, 2026",
+    readTime: "8 min read",
+    image: "/blog-loststreet-logo.png"
+  },
+  {
+    title: "The LostStreet Coin Economy: Every Way to Earn and Spend Coins",
+    slug: "loststreet-coin-economy",
+    desc: "Every coin source and lifeline cost in the game, the 7-day login calendar, and worked examples for planning your balance.",
+    date: "December 27, 2026",
+    readTime: "6 min read",
+    image: "/blog-loststreet-logo.png"
+  },
+  {
+    title: "Building LostStreet: How a 785,000-Location Game Stays Fast",
+    slug: "building-loststreet-engineering",
+    desc: "Chunked location data, background prefetching, country-isolated pools and procedural sound: the engineering behind the game.",
+    date: "December 27, 2026",
+    readTime: "9 min read",
+    image: "/blog-loststreet-logo.png"
+  },
+  {
     title: "Flag Guesser: A Fast-Paced Journey Through the World’s Flags",
     slug: "flag-guesser-journey",
     desc: "LostStreet’s Flag Guesser turns this everyday geography skill into a quick, competitive, and educational online game covering 196 sovereign flags.",

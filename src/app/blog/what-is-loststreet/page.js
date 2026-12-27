@@ -168,7 +168,7 @@ export default function BlogPost() {
 
           <h2 style={headingStyle}>What Is LostStreet?</h2>
           <p style={pStyle}>
-            LostStreet is a browser-based geography and street-view guessing game built around real-world panoramas. The platform features more than 780,000 curated Street View panoramas covering over 195 nations and territories. Players explore a location, inspect its surroundings, place a pin on an interactive map, and receive a score based on the accuracy of their guess.
+            LostStreet is a browser-based geography and street-view guessing game built around real-world panoramas. The platform features more than 780,000 curated Street View panoramas covering more than 120 countries and territories. Players explore a location, inspect its surroundings, place a pin on an interactive map, and receive a score based on the accuracy of their guess.
           </p>
 
           <p style={pStyle}>The game combines three familiar ideas:</p>

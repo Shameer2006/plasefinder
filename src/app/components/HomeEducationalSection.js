@@ -90,7 +90,7 @@ export default function HomeEducationalSection() {
   const faqs = [
     {
       q: "What is LostStreet?",
-      a: "LostStreet is a 100% free educational world geography guessing game and web detective platform. Players are placed into random 360-degree street view panoramas across 195+ countries and must pinpoint their location on an interactive world map using environmental and cultural clues."
+      a: "LostStreet is a 100% free educational world geography guessing game and web detective platform. Players are placed into random 360-degree street view panoramas across 120+ countries and territories and must pinpoint their location on an interactive world map using environmental and cultural clues."
     },
     {
       q: "Is LostStreet completely free to play?",
@@ -172,7 +172,7 @@ export default function HomeEducationalSection() {
               margin: '0 0 2.5rem',
               maxWidth: '620px',
             }}>
-              LostStreet drops you into 780,000+ real-world panoramas across 195+ nations. Differentiate countries by analyzing utility poles, road markings, camera generations, language scripts, and solar direction — or jump into our free <Link href="/flag-guesser" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>Flag Guesser</Link>, <Link href="/outline-guesser" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>Country Outline Quiz</Link>, and <Link href="/guides/best-free-geoguessr-alternatives" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>free GeoGuessr alternative guide</Link>.
+              LostStreet drops you into 780,000+ real-world panoramas across 120+ countries and territories. Differentiate countries by analyzing utility poles, road markings, camera generations, language scripts, and solar direction — or jump into our free <Link href="/flag-guesser" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>Flag Guesser</Link>, <Link href="/outline-guesser" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>Country Outline Quiz</Link>, and <Link href="/guides/best-free-geoguessr-alternatives" style={{ color: '#059669', fontWeight: 700, textDecoration: 'underline' }}>free GeoGuessr alternative guide</Link>.
             </p>
 
             {/* Pill Action Buttons */}

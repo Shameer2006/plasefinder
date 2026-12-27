@@ -278,7 +278,7 @@ export default function ArticlePage() {
             {/* ── SECTION 2: DRIVING SIDE ─────────────────────────────────── */}
             <h2 style={headingStyle}>2. The Great Divide: Left vs. Right Driving Territories</h2>
             <p>
-              Driving side is the single most powerful filter in Street View. Out of roughly 195 sovereign nations and territories mapped by Google, only <strong>76 territories drive on the left</strong>. When traffic moves on the left, you can instantly eliminate about 70% of the entire landmass of the Earth.
+              Driving side is the single most powerful filter in Street View. Only about <strong>75 of the world&apos;s countries and territories drive on the left</strong>, including the UK, Ireland, Japan, India, Australia, New Zealand, South Africa, Kenya and Indonesia. Confirming the driving side removes a large share of the candidate countries in a single glance.
             </p>
 
             <h3 style={subHeadingStyle}>The Major Left-Hand Driving Havens</h3>
@@ -298,10 +298,6 @@ export default function ArticlePage() {
               <strong>The Americas Outliers:</strong> While North and South America drive overwhelmingly on the right, left-hand traffic survives in a handful of Caribbean island nations (Jamaica, Bahamas, Barbados, Trinidad &amp; Tobago) and two South American mainland nations: <em>Guyana</em> and <em>Suriname</em>.
             </p>
 
-            <figure style={figStyle}>
-              <img src="/guides/clues/colombian-road-sign.jpg" alt="Colombian mountain road with right-hand driving signs" style={imgStyle} />
-              <figcaption style={captionStyle}>Figure 1: Mountain road in the Americas showing classic right-hand lane orientation and yellow warning signs.</figcaption>
-            </figure>
 
             <h3 style={subHeadingStyle}>How to Confirm Driving Side on an Empty Highway</h3>
             <p>
@@ -325,10 +321,6 @@ export default function ArticlePage() {
               Road bollards—often called delineator posts or guideposts—are small roadside markers planted along road shoulders to demarcate the edge of the pavement at night. Because road maintenance and highway safety are strictly managed at the national level, bollard designs are heavily standardized within borders and rarely shared identically across them.
             </p>
 
-            <figure style={figStyle}>
-              <img src="/guides/clues/austrian-delineator-bollard.jpg" alt="Austrian roadside delineator post" style={imgStyle} />
-              <figcaption style={captionStyle}>Figure 2: The quintessential Austrian delineator bollard—curved white post, angled black cap, and vertical red reflector strip.</figcaption>
-            </figure>
 
             <p>
               To read a bollard properly, examine three physical attributes: the overall shape and color of the post body, the color of the protective cap at the top, and the shape, color, and placement of the reflective insert.
@@ -385,10 +377,6 @@ export default function ArticlePage() {
               When a panorama drops you onto a flat road with zero bollards, look upward toward the power lines. Electrical distribution infrastructure represents colossal municipal investments that remain in place for decades. Different nations construct their utility poles out of different materials and with different structural engineering signatures.
             </p>
 
-            <figure style={figStyle}>
-              <img src="/guides/clues/french-holey-pole.jpg" alt="French concrete utility pole with rectangular perforations" style={imgStyle} />
-              <figcaption style={captionStyle}>Figure 3: The famous French "holey pole"—prestressed concrete engineered with rectangular perforations to reduce weight and wind resistance.</figcaption>
-            </figure>
 
             <h3 style={subHeadingStyle}>The French Holey Pole vs. The Polish Perforated Post</h3>
             <p>
@@ -509,10 +497,6 @@ export default function ArticlePage() {
               When mapping developing, remote, or wilderness geographies, Google did not deploy standard passenger sedans. They contracted local commercial four-wheel-drive trucks, safari expedition vehicles, and custom camera mounts. The physical hardware attached to the vehicle created unmistakable &ldquo;meta&rdquo; artifacts in the imagery.
             </p>
 
-            <figure style={figStyle}>
-              <img src="/guides/clues/kenya-snorkel-car.jpg" alt="Google Street View car in Kenya showing raised air intake snorkel" style={imgStyle} />
-              <figcaption style={captionStyle}>Figure 4: The iconic Kenya snorkel—a raised black plastic air intake mounted to the front-right fender of the camera vehicle.</figcaption>
-            </figure>
 
             <h3 style={subHeadingStyle}>The Famous Vehicle Hardware Tell-Tale Signs</h3>
             <p>

@@ -102,7 +102,7 @@ const jsonLd = [
     "operatingSystem": "Web",
     "browserRequirements": "Requires a modern web browser",
     "featureList": [
-      "780,000+ hand-picked street view locations across 195+ countries",
+      "780,000+ hand-picked street view locations across 120+ countries and territories",
       "Real-time 1v1 ELO multiplayer duels",
       "Private party room codes to play together with friends",
       "Daily login streak rewards and 3D Gold Coins",

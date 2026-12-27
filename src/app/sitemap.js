@@ -19,6 +19,10 @@ const GUIDE_SLUGS = [
 const BASELINE_BLOG_SLUGS = [
   'what-is-loststreet',
   'flag-guesser-journey',
+  'how-loststreet-scoring-works',
+  'ranked-duels-explained',
+  'loststreet-coin-economy',
+  'building-loststreet-engineering',
 ];
 
 export default async function sitemap() {

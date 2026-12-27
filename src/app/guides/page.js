@@ -17,7 +17,6 @@ export default function GuidesPage() {
       readTime: "12 min read",
       category: "Street View Meta",
       icon: "🏆",
-      image: "/kenya-snorkel-car.png",
       featured: true
     },
     {
@@ -28,7 +27,6 @@ export default function GuidesPage() {
       readTime: "10 min read",
       category: "Street View Meta",
       icon: "📷",
-      image: "/guides/google-car-v3.png"
     },
     {
       title: "How to Identify Latin American Countries in Street View",
@@ -38,7 +36,6 @@ export default function GuidesPage() {
       readTime: "9 min read",
       category: "Continent Guides",
       icon: "🌄",
-      image: "/colombian-road-sign.jpg"
     },
     {
       title: "How to Guess Locations from Google Street View",
@@ -48,7 +45,6 @@ export default function GuidesPage() {
       readTime: "8 min read",
       category: "Street View Meta",
       icon: "🔍",
-      image: "/mas-de-carles-sign.png"
     },
     {
       title: "Top Free World Exploration & Geography Games in 2026",
@@ -58,7 +54,6 @@ export default function GuidesPage() {
       readTime: "5 min read",
       category: "Strategy & Reviews",
       icon: "🎮",
-      image: "/bolivia-colonial-street.png"
     },
     {
       title: "The 10 Hardest Countries to Guess in Street View",
@@ -68,7 +63,6 @@ export default function GuidesPage() {
       readTime: "7 min read",
       category: "Street View Meta",
       icon: "⛰️",
-      image: "/hardest-img1.jpg"
     },
     {
       title: "How to Get Better at Geography Guessing Games",
@@ -78,7 +72,6 @@ export default function GuidesPage() {
       readTime: "6 min read",
       category: "Strategy & Reviews",
       icon: "📈",
-      image: "/austrian-delineator-bollard.jpg"
     },
     {
       title: "The Ultimate Street View Clues Guide",
@@ -88,7 +81,6 @@ export default function GuidesPage() {
       readTime: "10 min read",
       category: "Street View Meta",
       icon: "🛑",
-      image: "/french-holey-pole.png"
     },
     {
       title: "How to Identify African Countries in Street View",
@@ -98,7 +90,6 @@ export default function GuidesPage() {
       readTime: "7 min read",
       category: "Continent Guides",
       icon: "🌍",
-      image: "/nigeria-follow-car-meta.png"
     },
     {
       title: "How to Identify Asian Countries in Street View",
@@ -108,7 +99,6 @@ export default function GuidesPage() {
       readTime: "8 min read",
       category: "Continent Guides",
       icon: "🌏",
-      image: "/kyrgyzstan-city.png"
     },
     {
       title: "How to Identify European Countries in Street View",
@@ -118,7 +108,6 @@ export default function GuidesPage() {
       readTime: "9 min read",
       category: "Continent Guides",
       icon: "🏰",
-      image: "/polish-town-entry-sign.jpg"
     },
     {
       title: "How to Identify Every Country by Its Flag",
@@ -138,7 +127,6 @@ export default function GuidesPage() {
       readTime: "7 min read",
       category: "Flag & Strategy",
       icon: "⚡",
-      image: "/mongolia-steppe-road.png"
     }
   ];
 

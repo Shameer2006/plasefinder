@@ -1,7 +1,7 @@
 # LostStreet
 
 > LostStreet is a 100% free world detective and street view geography guessing game.
-> Players explore 360-degree panoramas across 195+ nations and use meta clues (camera generations, bollards, utility poles, road markings, sun direction) to deduce their exact location.
+> Players explore 360-degree panoramas across 120+ countries and territories and use meta clues (camera generations, bollards, utility poles, road markings, sun direction) to deduce their exact location.
 
 ## Core URLs
 - [Homepage & Free Play](https://www.loststreet.online): Play unlimited Street View geography guessing rounds, 1v1 ranked duels, and private party rooms with no sign-up or paid subscription.

@@ -188,7 +188,7 @@ export default function ArticlePage() {
               Flags appear everywhere in street view games — on government buildings, vehicles, storefronts, and public spaces. Being able to instantly recognise a flag eliminates all ambiguity about which country you are in. This guide groups world flags by visual pattern to make them easier to learn and remember.
             </p>
             <p>
-              You can also practice flag identification directly in <strong>LostStreet's Flag Guesser mode</strong>, which tests you on flags from all 195 countries.
+              You can also practice flag identification directly in <strong>LostStreet's Flag Guesser mode</strong>, which tests you on all 196 sovereign flags.
             </p>
 
             <hr style={{ border: 'none', borderTop: '1px solid #e5e7eb', margin: '2.5rem 0' }} />
@@ -256,7 +256,7 @@ export default function ArticlePage() {
                 Practice with Flag Guesser
               </h3>
               <p style={{ color: '#4b5563', marginBottom: '1.75rem', fontSize: 'clamp(0.95rem, 2vw, 1.08rem)', lineHeight: 1.6 }}>
-                Test your flag knowledge with LostStreet's built-in Flag Guesser mode — all 195 countries, completely free.
+                Test your flag knowledge with LostStreet's built-in Flag Guesser mode — all 196 sovereign flags, completely free.
               </p>
               <Link href="/" style={{
                 background: '#10b981',

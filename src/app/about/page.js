@@ -74,7 +74,7 @@ const faqItems = [
   },
   {
     q: "What countries and locations does LostStreet include?",
-    a: "LostStreet features over 780,000 hand-picked Google Street View locations spanning 195+ countries and territories. Our location database covers every inhabited continent, including often-overlooked regions in Africa, Central Asia, and the Pacific Islands."
+    a: "LostStreet features over 780,000 hand-picked Google Street View locations spanning 120+ countries and territories. Our location database covers every inhabited continent, including often-overlooked regions in Africa, Central Asia, and the Pacific Islands."
   },
   {
     q: "What visual clues can I use to guess locations?",
@@ -98,7 +98,7 @@ const features = [
   {
     icon: "📍",
     title: "780,000+ Real Locations",
-    desc: "Hand-picked Google Street View panoramas across 195+ countries and territories — from Norway's fjords to Kenya's savannahs."
+    desc: "Hand-picked Google Street View panoramas across 120+ countries and territories — from Norway's fjords to Kenya's savannahs."
   },
   {
     icon: "⚔️",

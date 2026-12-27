@@ -197,16 +197,6 @@ export default function ArticlePage() {
 
             <p><strong>1. The Kenya Snorkel:</strong> If you look down and to the front right of the car and see a black, tube-like exhaust snorkel sticking up, you are in <strong>Kenya</strong>.</p>
 
-            <figure style={{ margin: 'clamp(1.5rem, 3vw, 2.5rem) 0', textAlign: 'center' }}>
-              <img
-                src="/kenya-snorkel-car.png"
-                alt="Kenya Snorkel car meta"
-                style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', borderRadius: '12px', border: '1px solid #e5e7eb', display: 'block' }}
-              />
-              <figcaption style={{ marginTop: '0.65rem', fontSize: '0.85rem', color: '#6b7280', fontFamily: '"Inter", system-ui, sans-serif' }}>
-                Kenya Snorkel car meta. Source: Google Street View
-              </figcaption>
-            </figure>
 
             <p><strong>2. The Ghana Tape:</strong> Look at the roof rack bars holding the camera. If one of the metal bars is wrapped in black tape, you are in <strong>Ghana</strong>.</p>
 
@@ -222,16 +212,6 @@ export default function ArticlePage() {
 
             <p><strong>8. The Nigerian Follow Car:</strong> In <strong>Nigeria</strong>, the Google car was given a police escort. If you turn around and see a silver or white pickup truck following closely behind you, you've found Nigeria.</p>
 
-            <figure style={{ margin: 'clamp(1.5rem, 3vw, 2.5rem) 0', textAlign: 'center' }}>
-              <img
-                src="/nigeria-follow-car-meta.png"
-                alt="Nigerian Follow Car meta map"
-                style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', borderRadius: '12px', border: '1px solid #e5e7eb', display: 'block' }}
-              />
-              <figcaption style={{ marginTop: '0.65rem', fontSize: '0.85rem', color: '#6b7280', fontFamily: '"Inter", system-ui, sans-serif' }}>
-                Nigerian follow car escort map. Source: Google Street View
-              </figcaption>
-            </figure>
 
             <p><strong>9. The Uganda White Car:</strong> Look down and see white mirrors and a white front end? You are likely in <strong>Uganda</strong> (often combined with a distinctive green tint to the camera).</p>
 
@@ -247,16 +227,6 @@ export default function ArticlePage() {
 
             <p><strong>11. The Senegal Rift:</strong> Look up at the sky. If you see visible, unnatural tears or creases (stitching errors) pointing directly up, you are in <strong>Senegal</strong>.</p>
 
-            <figure style={{ margin: 'clamp(1.5rem, 3vw, 2.5rem) 0', textAlign: 'center' }}>
-              <img
-                src="/senegal-sky-rift.png"
-                alt="Sky rift stitching glitch"
-                style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', borderRadius: '12px', border: '1px solid #e5e7eb', display: 'block' }}
-              />
-              <figcaption style={{ marginTop: '0.65rem', fontSize: '0.85rem', color: '#6b7280', fontFamily: '"Inter", system-ui, sans-serif' }}>
-                Senegal &amp; Montenegro sky rift glitch. Source: Google Street View
-              </figcaption>
-            </figure>
 
             <p><strong>12. The Montenegro Rift:</strong> Similar to Senegal, but if you are clearly in a mountainous European landscape with a sky tear, it's <strong>Montenegro</strong>.</p>
 
@@ -282,16 +252,6 @@ export default function ArticlePage() {
 
             <p><strong>19. The French Holey Pole:</strong> If you see concrete utility poles with square, ladder-like holes running all the way up the middle, you are in <strong>France</strong> (or sometimes Spain/Poland).</p>
 
-            <figure style={{ margin: 'clamp(1.5rem, 3vw, 2.5rem) 0', textAlign: 'center' }}>
-              <img
-                src="/french-holey-pole.png"
-                alt="French concrete holey utility pole"
-                style={{ width: '100%', maxHeight: '480px', objectFit: 'cover', borderRadius: '12px', border: '1px solid #e5e7eb', display: 'block' }}
-              />
-              <figcaption style={{ marginTop: '0.65rem', fontSize: '0.85rem', color: '#6b7280', fontFamily: '"Inter", system-ui, sans-serif' }}>
-                French concrete &quot;Holey Pole&quot;. Source: Google Street View
-              </figcaption>
-            </figure>
 
             <p><strong>20. The Brazilian Black-Backed Sign:</strong> If you look at the back of a yield or speed limit sign and it is painted completely, pitch black, you are in <strong>Brazil</strong>.</p>
 

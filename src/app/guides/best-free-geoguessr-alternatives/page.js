@@ -203,7 +203,7 @@ export default function ArticlePage() {
               On <strong>LostStreet</strong>, every core mode is open from your first visit with no account gate:
             </p>
             <ul style={listStyle}>
-              <li><strong>Classic &amp; Endless Modes:</strong> Play 5-round worlds or test how long your streak survives across 195+ countries.</li>
+              <li><strong>Classic &amp; Endless Modes:</strong> Play 5-round worlds or test how long your streak survives across 120+ countries and territories.</li>
               <li><strong>Country-Specific Lobbies:</strong> Isolate practice to a single nation (such as India, Japan, Brazil, or the United States) to sharpen regional guessing.</li>
               <li><strong>1v1 Ranked Duels &amp; Party Rooms:</strong> Challenge global opponents with live 5,000 HP health bars or share a 6-character room code with friends.</li>
               <li><strong>Flag Guesser &amp; Strategy Guides:</strong> Switch between Street View deduction, 196-country flag quizzes, and 13 free meta masterclasses.</li>
