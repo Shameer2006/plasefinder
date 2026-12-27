@@ -68,7 +68,7 @@ export default function DisclaimerPage() {
               3. Educational &amp; Informational Purpose
             </h2>
             <p>
-              All guides, country chronicles, flag quizzes, and geography clues published on LostStreet are provided solely for general educational, trivia, and entertainment purposes. While our editorial team makes every effort to ensure accuracy in geographical descriptions, historical timelines, and infrastructure clues, road regulations and street-level infrastructure change frequently across world jurisdictions.
+              All guides, blog articles, flag quizzes, and geography clues published on LostStreet are provided solely for general educational, trivia, and entertainment purposes. While our editorial team makes every effort to ensure accuracy in geographical descriptions, historical timelines, and infrastructure clues, road regulations and street-level infrastructure change frequently across world jurisdictions.
             </p>
 
             <h2 style={{ color: '#111827', fontSize: '1.28rem', fontWeight: 800, marginTop: '1rem', borderBottom: '1px solid #f3f4f6', paddingBottom: '0.5rem' }}>
