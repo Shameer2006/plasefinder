@@ -24,6 +24,14 @@ export const metadata = {
 
 const BASELINE_POSTS = [
   {
+    title: "Is GeoGuessr Free in 2026? What You Get Without Paying, and Free Alternatives",
+    slug: "is-geoguessr-free",
+    desc: "What the GeoGuessr free tier covers, current Pro pricing, party play with a Pro friend, and free Street View alternatives.",
+    date: "December 27, 2026",
+    readTime: "6 min read",
+    image: "/blog-loststreet-logo.png"
+  },
+  {
     title: "How LostStreet Scoring Works: The Math Behind a 5,000-Point Guess",
     slug: "how-loststreet-scoring-works",
     desc: "The exact distance-to-points formula, a full lookup table, and what the scoring curve says about when to commit to a guess.",

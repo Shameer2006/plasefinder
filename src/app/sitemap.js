@@ -17,6 +17,7 @@ const GUIDE_SLUGS = [
 ];
 
 const BASELINE_BLOG_SLUGS = [
+  'is-geoguessr-free',
   'what-is-loststreet',
   'flag-guesser-journey',
   'how-loststreet-scoring-works',

@@ -2,13 +2,13 @@ import Link from "next/link";
 import HardCountryMiniQuiz from "@/app/components/HardCountryMiniQuiz";
 
 export const metadata = {
-  title: "Top 10 Hardest Countries to Guess (#1 Russia & Full List)",
-  description: "Russia, Canada & Mongolia top the 10 hardest countries to guess in Street View & geography games. See the full ranked list, visual clues & mini quiz.",
+  title: "Hardest Countries to Guess: Top 10 Ranked List (2026)",
+  description: "The hardest country to guess is Russia, followed by Canada and Mongolia. See all 10 ranked, why each one is so hard, and the clues that give them away.",
   alternates: { canonical: "https://www.loststreet.online/guides/hardest-countries-to-guess" },
   keywords: [
     "hardest countries to guess", "hardest country to guess", "hard countries to guess",
     "hardest countries to guess in street view", "hardest countries geoguessr",
-    "top 10 hardest country to guess", "most hardest country to guess",
+    "top 10 hardest country to guess", "most hardest country to guess", "what is the hardest country to guess", "hardest country to guess in the world", "hard to guess countries",
     "difficult countries to guess", "hardest country to find on a map",
     "street view guesser tips", "geography guessing game guide", "loststreet guide"
   ],
@@ -35,7 +35,7 @@ const articleJsonLd = {
   author: { "@type": "Organization", name: "LostStreet", url: "https://www.loststreet.online/about" },
   publisher: { "@type": "Organization", name: "LostStreet", url: "https://www.loststreet.online", logo: { "@type": "ImageObject", url: "https://www.loststreet.online/icon.png" } },
   datePublished: "2026-07-10T00:00:00.000Z",
-  dateModified: "2026-11-25T00:00:00.000Z",
+  dateModified: "2026-12-27T00:00:00.000Z",
   image: "https://www.loststreet.online/og-image.png",
   mainEntityOfPage: { "@type": "WebPage", "@id": "https://www.loststreet.online/guides/hardest-countries-to-guess" }
 };
@@ -157,7 +157,7 @@ export default function ArticlePage() {
               The 10 Hardest Countries to Guess in Street View
             </h1>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "12px", color: "#6b7280", fontSize: "0.88rem", marginTop: "1rem", flexWrap: "wrap" }}>
-              <span>Updated: November 2026</span><span>•</span><span>8 min read</span>
+              <span>Updated: December 2026</span><span>•</span><span>8 min read</span>
             </div>
           </header>
 
@@ -178,6 +178,17 @@ export default function ArticlePage() {
             </p>
             <p>While some locations offer immediate clues — like a Parisian café or a New York yellow cab — others are notoriously designed to make you lose points. According to top players, the hardest countries to guess aren&apos;t always the most obscure. Often, they are the massive, sprawling nations that share &quot;lookalike&quot; biomes with their neighbors.</p>
             <p>Here are the 10 hardest countries to guess in Street View geography games, and the visual traps that make them so difficult.</p>
+
+            <nav aria-label="Quick list" style={{ background: "#ffffff", border: "1px solid #e5e7eb", borderRadius: "12px", padding: "1rem 1.25rem", margin: "0 0 2rem", fontFamily: '"Inter", system-ui, sans-serif' }}>
+              <div style={{ fontWeight: 800, color: "#111827", marginBottom: "0.5rem" }}>The list at a glance</div>
+              <ol style={{ margin: 0, paddingLeft: "1.4rem", columns: 2, columnGap: "2rem", lineHeight: 1.9 }}>
+                <li>Russia</li><li>Canada</li><li>Mongolia</li><li>Australia</li><li>Botswana</li>
+                <li>Indonesia</li><li>Brazil</li><li>Kazakhstan</li><li>New Zealand</li><li>Argentina</li>
+              </ol>
+              <p style={{ margin: "0.75rem 0 0", fontSize: "0.9rem", color: "#4b5563", lineHeight: 1.6 }}>
+                Want to practise instead of read? Try the <Link href="/outline-guesser" style={{ color: "#059669", fontWeight: 700 }}>country outline quiz</Link>, the <Link href="/flag-guesser" style={{ color: "#059669", fontWeight: 700 }}>flag guesser</Link>, or learn the <Link href="/guides/street-view-camera-generations-guide" style={{ color: "#059669", fontWeight: 700 }}>camera generation</Link> trick that narrows down any country.
+              </p>
+            </nav>
 
             <HardCountryMiniQuiz />
 

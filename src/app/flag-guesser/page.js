@@ -2,17 +2,18 @@ import Link from 'next/link';
 import { PageShell } from '@/app/components/SiteShell';
 
 export const metadata = {
-  title: 'Flag Guesser — Free World Flag Quiz & Identifier Game',
-  description: "Play Flag Guesser free! Identify 196 world flags in multiple choice or interactive world map modes — zero sign-up required.",
+  title: 'Flag Guesser: Free Flag Quiz Game (196 Countries)',
+  description: "Play the free Flag Guesser game: guess the flag from 196 countries in multiple choice or pin-on-the-map mode. No sign-up, works on phone and desktop.",
   alternates: { canonical: 'https://www.loststreet.online/flag-guesser' },
   keywords: [
     'flag identifier', 'country flag identifier', 'identify flag', 'flag guesser',
     'flag quiz game', 'world flags quiz', 'country flag quiz', 'identify country flag',
     'flags of the world identifier', 'flag searcher', 'find flag', 'find flags',
-    'flag identification', 'flag guessing game free', 'geography quiz online'
+    'flag identification', 'flag guessing game free', 'geography quiz online',
+    'flagguesser', 'flag guesser game', 'guess the flag', 'flag game'
   ],
   openGraph: {
-    title: 'Flag Guesser — Free World Flag Quiz & Identifier Game',
+    title: 'Flag Guesser: Free Flag Quiz Game (196 Countries)',
     description: "Play Flag Guesser free! Identify 196 world flags in multiple choice or interactive world map modes — zero sign-up required.",
     url: 'https://www.loststreet.online/flag-guesser',
     type: 'website',
@@ -20,7 +21,7 @@ export const metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Flag Guesser — Free World Flag Quiz & Identifier Game',
+    title: 'Flag Guesser: Free Flag Quiz Game (196 Countries)',
     description: "Play Flag Guesser free! Identify 196 world flags in multiple choice or interactive world map modes — zero sign-up required.",
     images: ['/flag-guesser-logo.png'],
   },
