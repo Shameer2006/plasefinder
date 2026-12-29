@@ -229,7 +229,20 @@ export default function PrivacyPolicy() {
             </p>
 
             <h2 style={{ color: '#111827', fontSize: '1.28rem', fontWeight: 800, marginTop: '1rem', borderBottom: '1px solid #f3f4f6', paddingBottom: '0.5rem' }}>
-              7. Changes to This Privacy Policy
+              7. StreetSnap &amp; Street TV User-Uploaded Photos
+            </h2>
+            <p>
+              When you upload a photo to <strong>StreetSnap</strong> or <strong>Street TV</strong> (with or without a Google account), LostStreet applies strict privacy protections:
+            </p>
+            <ul style={{ paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <li><strong>Automatic EXIF &amp; GPS Stripping:</strong> Images are redrawn and compressed to WebP directly in your browser before upload, stripping camera metadata and embedded GPS coordinates.</li>
+              <li><strong>Optional Privacy Radius:</strong> Uploaders can choose a rough privacy radius (Exact, 250 m, or 500 m) instead of publishing an exact pinpoint location.</li>
+              <li><strong>Login-Free Anonymous Sessions:</strong> Liking, reporting, or posting without Google sign-in uses a silent anonymous identifier (or local browser token) to prevent spam and duplicate actions. We store a one-way cryptographic hash of your IP address strictly for rate-limiting and abuse prevention.</li>
+              <li><strong>Self-Service Deletion:</strong> Every uploader receives a private deletion option (&quot;Delete My Snap&quot;) that permanently removes both the database record and stored image. You may also email <a href="mailto:privacy@loststreet.online" style={{ color: '#059669', fontWeight: 600 }}>privacy@loststreet.online</a> for erasure requests.</li>
+            </ul>
+
+            <h2 style={{ color: '#111827', fontSize: '1.28rem', fontWeight: 800, marginTop: '1rem', borderBottom: '1px solid #f3f4f6', paddingBottom: '0.5rem' }}>
+              8. Changes to This Privacy Policy
             </h2>
             <p>
               We may update this policy occasionally to maintain alignment with evolving data regulations, technology changes, and new game features. All revisions will be posted directly to this page with an updated &quot;Last Updated&quot; timestamp. Continued use of LostStreet after revisions implies acknowledgment of the updated policy.

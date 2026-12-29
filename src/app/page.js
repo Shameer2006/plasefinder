@@ -18,6 +18,7 @@ import CoinHUD from './components/CoinHUD';
 import { getUnreadCount } from '@/lib/notifications';
 import { prefetchLocations } from '@/lib/locationManager';
 import HomeEducationalSection from './components/HomeEducationalSection';
+import StreetTV from './components/streetsnap/StreetTV';
 import { SiteFooter } from './components/SiteShell';
 
 const Game = dynamic(() => import('./components/Game'), { ssr: false, loading: () => <Spinner text="Loading game..." /> });
@@ -635,10 +636,14 @@ export default function Home() {
         position: 'absolute', top: 0, left: 0, right: 0, zIndex: 10,
         display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         padding: '12px clamp(1rem, 3vw, 2rem)',
-        background: 'rgba(12, 16, 28, 0.75)',
+        background: !(showSettings || showDifficulty || showMatchmaking)
+          ? 'rgba(12, 62, 98, 0.82)'
+          : 'rgba(12, 16, 28, 0.75)',
         backdropFilter: 'blur(20px)',
         WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+        borderBottom: !(showSettings || showDifficulty || showMatchmaking)
+          ? '1px solid rgba(255, 255, 255, 0.18)'
+          : '1px solid rgba(255, 255, 255, 0.1)',
         pointerEvents: 'auto',
       }}>
         {/* Logo & Tagline */}
@@ -1102,6 +1107,9 @@ export default function Home() {
         )}
 
       </section>
+
+      {/* Street TV: Community Polaroid Photo Showcase (Login-Free) */}
+      <StreetTV />
 
       {/* Crawlable Educational Geography Hub & Masterclasses for AdSense & SEO */}
       <HomeEducationalSection />

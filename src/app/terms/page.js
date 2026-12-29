@@ -117,7 +117,20 @@ export default function TermsOfServicePage() {
             </p>
 
             <h2 style={{ color: '#111827', fontSize: '1.28rem', fontWeight: 800, marginTop: '1rem', borderBottom: '1px solid #f3f4f6', paddingBottom: '0.5rem' }}>
-              5. Disclaimer of Warranties
+              5. StreetSnap &amp; Street TV User-Generated Content (UGC)
+            </h2>
+            <p>
+              By uploading a photo to <strong>StreetSnap</strong> or <strong>Street TV</strong>, you agree to the following content, safety, and copyright terms:
+            </p>
+            <ul style={{ paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+              <li><strong>Ownership &amp; Permission:</strong> You confirm that you took the photo yourself or hold permission from the copyright owner. Google Street View screenshots, stock photos, and stolen internet images are strictly prohibited.</li>
+              <li><strong>Privacy &amp; Minors Safety:</strong> You must NOT upload home addresses, house numbers, private interiors, ID documents, license plates, or identifiable faces of people (especially minors under 18) without explicit consent.</li>
+              <li><strong>Moderation &amp; Street TV Review:</strong> All public submissions enter a moderation queue before appearing on Street TV or the public challenge feed. Snaps reported by multiple players are automatically hidden pending review.</li>
+              <li><strong>License &amp; Removal:</strong> You grant LostStreet a non-exclusive, royalty-free, revocable license to resize, frame as a Polaroid, and display your submission. You may delete your snap at any time using the self-delete button or by contacting <a href="mailto:legal@loststreet.online" style={{ color: '#059669', fontWeight: 600 }}>legal@loststreet.online</a> (DMCA/takedown requests are reviewed within 24&ndash;48 hours).</li>
+            </ul>
+
+            <h2 style={{ color: '#111827', fontSize: '1.28rem', fontWeight: 800, marginTop: '1rem', borderBottom: '1px solid #f3f4f6', paddingBottom: '0.5rem' }}>
+              6. Disclaimer of Warranties
             </h2>
             <p>
               LostStreet is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis without warranties of any kind, either express or implied. We do not guarantee uninterrupted, bug-free, or error-free availability of third-party Street View panoramas or cloud servers.
