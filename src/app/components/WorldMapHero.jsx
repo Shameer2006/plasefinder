@@ -112,6 +112,15 @@ const PINS = [
   { key: 'endless', label: 'Endless Mode', sub: 'Keep the streak', icon: 'star', color: '#8b5cf6', x: 84, y: 71 },
 ];
 
+const HOTSPOTS = {
+  flag: { left: 26.52, top: 18.42, width: 10.14, height: 16.05 },
+  outline: { left: 52.81, top: 13.67, width: 12.48, height: 16.05 },
+  single: { left: 77.22, top: 17.91, width: 11.7, height: 16.05 },
+  multi: { left: 32.76, top: 44.22, width: 10.92, height: 16.05 },
+  daily: { left: 56.01, top: 41.01, width: 10.92, height: 16.05 },
+  endless: { left: 87.13, top: 50.0, width: 10.92, height: 16.05 },
+};
+
 export default function WorldMapHero({
   handlers, playedToday, streak, isQueuing, stats, onSettings, notificationsPanel,
 }) {
@@ -142,7 +151,41 @@ export default function WorldMapHero({
         <span className="wmh-cloud" style={{ top: '60%', left: '2%', width: 100 }} />
       </div>
 
-      <div className="wmh-inner">
+      {/* Illustrated artwork hero (tablet / desktop). Pins are invisible hotspots over the artwork. */}
+      <div className="imh">
+        <div className="imh-stage">
+          <Image src="/home-hero-map.webp" alt="Illustrated world map with the LostStreet mascot. Choose a game mode from the pins." width={1282} height={779} priority sizes="(max-width: 1320px) 100vw, 1282px" className="imh-art" />
+          <h1 className="sr-only">LostStreet: explore the world one guess at a time</h1>
+          {PINS.map((p) => (
+            <button
+              key={p.key}
+              type="button"
+              className={`imh-hot${pinDisabled(p) ? ' is-disabled' : ''}`}
+              style={{ left: `${HOTSPOTS[p.key].left}%`, top: `${HOTSPOTS[p.key].top}%`, width: `${HOTSPOTS[p.key].width}%`, height: `${HOTSPOTS[p.key].height}%` }}
+              onClick={pinDisabled(p) ? undefined : act[p.key]}
+              aria-disabled={pinDisabled(p) || undefined}
+              aria-label={`${p.label}: ${pinSub(p)}`}
+              title={`${p.label} - ${pinSub(p)}`}
+            />
+          ))}
+          <div className="imh-stats" role="group" aria-label="Quick stats">
+            <div className="imh-stats-title"><Icon name="star" size={18} />Quick Stats</div>
+            <div className="imh-row"><span>Games Played</span><b>{stats.gamesPlayed}</b></div>
+            <div className="imh-row"><span>Day Streak</span><b>{stats.streak}</b></div>
+            <div className="imh-row"><span>Coins</span><b>{stats.coins}</b></div>
+          </div>
+          <button type="button" className="imh-hot imh-hot-sm" style={{ left: '3.6%', top: '83%', width: '8.6%', height: '6.2%' }} onClick={onSettings} aria-label="Settings" title="Settings" />
+          <Link href="/guides" className="imh-hot imh-hot-sm" style={{ left: '13%', top: '83%', width: '8.6%', height: '6.2%' }} aria-label="Help" title="Help" />
+        </div>
+        <div className="wmh-extras imh-extras">
+          <button type="button" onClick={handlers.onCreateParty}><Icon name="party" size={18} />Create Party</button>
+          <button type="button" onClick={handlers.onJoinParty}><Icon name="people" size={18} />Join Party</button>
+          <button type="button" onClick={handlers.onLeaderboard}><Icon name="trophy" size={18} />Leaderboard</button>
+          <button type="button" onClick={handlers.onGuides}><Icon name="book" size={18} />Guides</button>
+        </div>
+      </div>
+
+      <div className="wmh-inner wmh-phone">
         {/* Title board + mascot */}
         <div className="wmh-title-row">
           <div className="wmh-mascot">
@@ -316,6 +359,30 @@ const CSS = `
   .wmh-bottom-nav{display:flex;position:fixed;left:10px;right:10px;bottom:10px;z-index:30;background:#173a73;border-radius:20px;padding:6px;box-shadow:0 10px 24px rgba(10,30,70,.5)}
   .wmh-bottom-nav a,.wmh-bottom-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;justify-content:center;background:none;border:0;color:#cfe0ff;font:inherit;font-size:.68rem;font-weight:800;text-decoration:none;border-radius:14px;cursor:pointer}
   .wmh-bottom-nav a[aria-current="page"]{background:#2f7cf6;color:#fff}
+}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.imh{display:none}
+.imh-stage{position:relative;max-width:1282px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 18px 44px rgba(10,40,90,.45);container-type:inline-size;line-height:0}
+.imh-art{width:100%;height:auto;display:block}
+.imh-hot{position:absolute;background:transparent;border:0;border-radius:24px;cursor:pointer;padding:0;transform:translate(0,0)}
+.imh-hot-sm{min-height:44px;display:block}
+.imh-hot:hover{background:rgba(255,255,255,.14);box-shadow:0 0 0 3px rgba(255,255,255,.65)}
+.imh-hot:focus-visible{outline:4px solid #fff;outline-offset:2px;background:rgba(255,255,255,.18)}
+.imh-hot.is-disabled{cursor:not-allowed;background:rgba(10,30,70,.35)}
+.imh-stats{position:absolute;left:1.4%;top:51.6%;width:21.2%;height:22.8%;box-sizing:border-box;padding:1.2cqw 1.6cqw;border-radius:2cqw;color:#fff;line-height:1.3;
+  background:linear-gradient(160deg,#2a63a9,#194281);border:1px solid rgba(255,255,255,.25);box-shadow:0 8px 20px rgba(10,30,70,.35);display:flex;flex-direction:column;justify-content:space-evenly;font-size:1.25cqw}
+.imh-stats-title{display:flex;align-items:center;gap:.6cqw;font-weight:800;font-size:1.45cqw;color:#ffd23f}
+.imh-row{display:flex;justify-content:space-between;font-weight:600}
+.imh-row b{font-weight:900}
+.imh-pill{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:.6cqw;min-height:44px;padding:0 1.6cqw;border-radius:99px;border:1px solid rgba(255,255,255,.35);background:rgba(20,58,115,.95);color:#fff;font:inherit;font-weight:800;font-size:max(13px,1.25cqw);text-decoration:none;cursor:pointer;line-height:1;white-space:nowrap}
+.imh-pill:hover{background:#1f4c99}
+.imh-extras{max-width:1282px;margin:14px auto 0;justify-content:center}
+@media (min-width:701px){
+  .imh{display:block}
+  .wmh-phone,.wmh-bottom-nav{display:none}
+  .wmh-root{background:linear-gradient(180deg,#0f3b78 0%,#1d6fc2 100%);min-height:0;padding-bottom:36px}
+  .wmh-sky{display:none}
 }
 @media (prefers-reduced-motion:reduce){.wmh-pin{transition:none}}
 `;
