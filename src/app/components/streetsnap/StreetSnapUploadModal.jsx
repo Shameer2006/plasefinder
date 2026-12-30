@@ -314,8 +314,18 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
           agreementAcceptedAt,
         }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Upload failed.');
+      // The server can answer with an HTML error page (crash, timeout, bad deploy),
+      // so never call res.json() blindly.
+      const raw = await res.text();
+      let data = null;
+      try { data = JSON.parse(raw); } catch { data = null; }
+      if (!res.ok || !data) {
+        console.error('[StreetSnap upload] HTTP', res.status, raw.slice(0, 200));
+        throw new Error(
+          data?.error ||
+          `The server could not save your snap right now (error ${res.status}). Please try again in a few minutes.`
+        );
+      }
       if (data.snap?.id && data.deleteToken) {
         saveLocalDeleteToken(data.snap.id, data.deleteToken);
       }
