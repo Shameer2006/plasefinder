@@ -25,13 +25,13 @@ export default function StreetSnapAgreementModal({ isOpen, onCancel, onAccept })
         position: 'fixed',
         inset: 0,
         zIndex: 10000,
-        background: 'rgba(6, 22, 46, 0.82)',
+        background: 'rgba(24, 13, 6, 0.82)',
         backdropFilter: 'blur(8px)',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
         padding: '16px',
-        fontFamily: '"Outfit", system-ui, sans-serif',
+        fontFamily: 'Georgia, "Times New Roman", serif',
       }}
       role="dialog"
       aria-modal="true"
@@ -45,28 +45,28 @@ export default function StreetSnapAgreementModal({ isOpen, onCancel, onAccept })
           maxHeight: '90dvh',
           overflowY: 'auto',
           background: '#fffdf8',
-          color: '#14233c',
+          color: '#3a2412',
           borderRadius: '22px',
-          border: '3px solid #0c3e62',
+          border: '3px solid #5a3820',
           boxShadow: '0 22px 60px rgba(0,0,0,0.55)',
           padding: '22px',
         }}
       >
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-          <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#0c3e62' }}>
+          <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800, color: '#5a3820' }}>
             Upload &amp; Privacy Agreement
           </h2>
           <button
             type="button"
             onClick={onCancel}
             aria-label="Close agreement"
-            style={{ background: '#e8f1f8', border: 0, borderRadius: '10px', width: '34px', height: '34px', fontSize: '1.1rem', fontWeight: 800, color: '#0c3e62', cursor: 'pointer' }}
+            style={{ background: '#e8d9b5', border: 0, borderRadius: '10px', width: '34px', height: '34px', fontSize: '1.1rem', fontWeight: 800, color: '#5a3820', cursor: 'pointer' }}
           >
             x
           </button>
         </div>
 
-        <p style={{ margin: '0 0 14px', fontSize: '0.88rem', lineHeight: 1.5, color: '#42597a' }}>
+        <p style={{ margin: '0 0 14px', fontSize: '0.88rem', lineHeight: 1.5, color: '#6b4a2c' }}>
           Before posting your Polaroid to <strong>StreetSnap</strong> or <strong>Street TV</strong>, please confirm all four safety rules:
         </p>
 
@@ -97,8 +97,8 @@ export default function StreetSnapAgreementModal({ isOpen, onCancel, onAccept })
                 gap: '10px',
                 padding: '10px 12px',
                 borderRadius: '12px',
-                background: checks[item.key] ? '#e8f8ee' : '#f4f7fb',
-                border: `1.5px solid ${checks[item.key] ? '#15983a' : '#d5e0ee'}`,
+                background: checks[item.key] ? '#efe6c6' : '#f6ecd2',
+                border: `1.5px solid ${checks[item.key] ? '#15983a' : '#e2d2aa'}`,
                 cursor: 'pointer',
                 fontSize: '0.85rem',
                 lineHeight: 1.4,
@@ -116,13 +116,13 @@ export default function StreetSnapAgreementModal({ isOpen, onCancel, onAccept })
           ))}
         </div>
 
-        <p style={{ margin: '0 0 16px', fontSize: '0.78rem', color: '#5a7396' }}>
+        <p style={{ margin: '0 0 16px', fontSize: '0.78rem', color: '#7d5b38' }}>
           Read our full{' '}
-          <Link href="/privacy" style={{ color: '#1462e0', fontWeight: 700, textDecoration: 'underline' }}>Privacy Policy</Link>
+          <Link href="/privacy" style={{ color: '#b3402a', fontWeight: 700, textDecoration: 'underline' }}>Privacy Policy</Link>
           {' '}and{' '}
-          <Link href="/terms" style={{ color: '#1462e0', fontWeight: 700, textDecoration: 'underline' }}>Terms of Service</Link>
+          <Link href="/terms" style={{ color: '#b3402a', fontWeight: 700, textDecoration: 'underline' }}>Terms of Service</Link>
           . Copyright or takedown issues can be emailed to{' '}
-          <a href="mailto:legal@loststreet.online" style={{ color: '#1462e0', fontWeight: 700 }}>legal@loststreet.online</a>.
+          <a href="mailto:legal@loststreet.online" style={{ color: '#b3402a', fontWeight: 700 }}>legal@loststreet.online</a>.
         </p>
 
         <div style={{ display: 'flex', gap: '10px' }}>
@@ -133,9 +133,9 @@ export default function StreetSnapAgreementModal({ isOpen, onCancel, onAccept })
               flex: 1,
               minHeight: '44px',
               borderRadius: '12px',
-              border: '1.5px solid #c5d3e3',
+              border: '1.5px solid #d3bf8d',
               background: '#fff',
-              color: '#324a6b',
+              color: '#5a3d22',
               fontWeight: 700,
               cursor: 'pointer',
               fontFamily: 'inherit',
@@ -152,7 +152,7 @@ export default function StreetSnapAgreementModal({ isOpen, onCancel, onAccept })
               minHeight: '44px',
               borderRadius: '12px',
               border: 0,
-              background: allChecked ? '#15983a' : '#b7c7d8',
+              background: allChecked ? '#15983a' : '#c4ac76',
               color: '#fff',
               fontWeight: 800,
               cursor: allChecked ? 'pointer' : 'not-allowed',
