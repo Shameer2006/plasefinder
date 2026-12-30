@@ -16,6 +16,23 @@ export async function GET(request) {
     const roomCode = (searchParams.get('room') || '').trim().toUpperCase();
     const limitParam = Math.min(30, Math.max(1, Number(searchParams.get('limit')) || 20));
 
+    // Direct link to one snap (used when a friend opens a shared challenge link).
+    // Works for snaps still waiting in the review queue, so a poster can send it
+    // to friends right away. Rejected or removed snaps are never returned.
+    const singleId = (searchParams.get('snap') || '').trim();
+    if (singleId && /^snap_[a-f0-9]{10}$/.test(singleId) && adminDb) {
+      try {
+        const doc = await adminDb.collection('streetSnaps').doc(singleId).get();
+        const data = doc.exists ? doc.data() : null;
+        if (data && ['approved', 'room', 'pending'].includes(data.status)) {
+          return NextResponse.json({ snaps: [stripAnswerFields({ id: doc.id, ...data })], count: 1 });
+        }
+      } catch (err) {
+        console.warn('[streetsnap GET] single snap lookup skipped:', err?.message);
+      }
+      return NextResponse.json({ snaps: [], count: 0 });
+    }
+
     let firestoreSnaps = [];
 
     if (adminDb) {
