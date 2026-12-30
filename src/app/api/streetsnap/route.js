@@ -3,6 +3,9 @@ import { NextResponse } from 'next/server';
 import { adminDb } from '@/lib/firebaseAdmin';
 import { STARTER_SNAPS, TARGET_FEED_SIZE, stripAnswerFields } from '@/lib/streetsnap';
 
+export const runtime = 'nodejs';
+export const maxDuration = 30;
+
 function hashValue(val) {
   return crypto.createHash('sha256').update(String(val)).digest('hex');
 }
@@ -185,7 +188,21 @@ export async function POST(request) {
       } catch (rlErr) {
         console.warn('[streetsnap POST] rate-limit query skipped:', rlErr?.message);
       }
-      await adminDb.collection('streetSnaps').doc(id).set(record);
+      try {
+        await adminDb.collection('streetSnaps').doc(id).set(record);
+      } catch (writeErr) {
+        console.error('[streetsnap POST] Firestore write failed:', writeErr?.message);
+        return NextResponse.json(
+          { error: 'Snap storage is not available right now. Please try again later.' },
+          { status: 503 }
+        );
+      }
+    } else {
+      console.error('[streetsnap POST] Firebase Admin is not configured (FIREBASE_SERVICE_ACCOUNT_KEY missing).');
+      return NextResponse.json(
+        { error: 'Snap storage is not available right now. Please try again later.' },
+        { status: 503 }
+      );
     }
 
     return NextResponse.json({
