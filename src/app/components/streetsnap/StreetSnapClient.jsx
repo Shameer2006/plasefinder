@@ -24,6 +24,13 @@ const LeafletPinPicker = dynamic(() => import('./LeafletPinPicker'), {
   ),
 });
 
+const SHARE_TEXT = 'Can you guess where this photo was taken? Play it on LostStreet - no login needed.';
+
+function buildShareUrl(id, roomCode) {
+  const room = roomCode ? `&room=${encodeURIComponent(String(roomCode).toUpperCase())}` : '';
+  return `${window.location.origin}/street-snap?snap=${encodeURIComponent(id)}${room}`;
+}
+
 export default function StreetSnapClient() {
   const searchParams = useSearchParams();
   const initialSnapId = searchParams?.get('snap');
@@ -44,6 +51,7 @@ export default function StreetSnapClient() {
   const [guessResult, setGuessResult] = useState(null);
   const [hintRevealed, setHintRevealed] = useState(false);
   const [toast, setToast] = useState('');
+  const [postedSnap, setPostedSnap] = useState(null);
   const [submittingGuess, setSubmittingGuess] = useState(false);
 
   const showToast = (msg) => {
@@ -57,11 +65,20 @@ export default function StreetSnapClient() {
     const qs = roomParam ? `?room=${encodeURIComponent(roomParam)}` : '?limit=25';
     fetch(`/api/streetsnap${qs}`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => {
-        if (Array.isArray(data?.snaps) && data.snaps.length > 0) {
-          setSnaps(data.snaps);
+      .then(async (data) => {
+        let list = Array.isArray(data?.snaps) ? data.snaps : [];
+        // A shared link may point at a snap that is not in the public feed yet
+        // (new post, or a private room snap), so fetch it directly.
+        if (initialSnapId && /^snap_[a-f0-9]{10}$/.test(initialSnapId) && !list.some((s) => s.id === initialSnapId)) {
+          try {
+            const one = await fetch(`/api/streetsnap?snap=${encodeURIComponent(initialSnapId)}`).then((r) => (r.ok ? r.json() : null));
+            if (Array.isArray(one?.snaps) && one.snaps.length > 0) list = [one.snaps[0], ...list];
+          } catch {}
+        }
+        if (list.length > 0) {
+          setSnaps(list);
           if (initialSnapId) {
-            const found = data.snaps.findIndex((s) => s.id === initialSnapId);
+            const found = list.findIndex((s) => s.id === initialSnapId);
             if (found >= 0) setIdx(found);
           }
         }
@@ -201,7 +218,11 @@ export default function StreetSnapClient() {
 
   const handleShare = () => {
     if (!current) return;
-    const url = `${window.location.origin}/street-snap?snap=${encodeURIComponent(current.id)}`;
+    const url = buildShareUrl(current.id, current.roomCode || roomParam);
+    if (navigator.share) {
+      navigator.share({ title: 'Guess where this photo was taken', text: SHARE_TEXT, url }).catch(() => {});
+      return;
+    }
     if (navigator.clipboard?.writeText) {
       navigator.clipboard
         .writeText(url)
@@ -833,11 +854,71 @@ export default function StreetSnapClient() {
         </div>
       )}
 
+      {postedSnap && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Share your snap with friends"
+          onClick={(e) => { if (e.target === e.currentTarget) setPostedSnap(null); }}
+          style={{ position: 'fixed', inset: 0, zIndex: 9960, background: 'rgba(4,18,38,0.86)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '14px' }}
+        >
+          <div style={{ width: '100%', maxWidth: '420px', background: 'linear-gradient(180deg, #0e4675 0%, #082f57 100%)', border: '2px solid rgba(255,201,40,0.45)', borderRadius: '24px', padding: '22px 20px', textAlign: 'center', boxShadow: '0 24px 64px rgba(0,0,0,0.55)', fontFamily: 'inherit' }}>
+            <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 900, color: '#ffc928' }}>Your snap is posted!</h2>
+            <p style={{ margin: '8px 0 14px', fontSize: '0.9rem', lineHeight: 1.5, color: '#cde2f5' }}>
+              Send this link to your friends so they can guess where it was taken. They do not need to log in.
+              {postedSnap.visibility !== 'room' && ' Your snap joins the public Street TV after a quick review, but your link works right now.'}
+              {postedSnap.roomCode && ` Private room code: ${postedSnap.roomCode}.`}
+            </p>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <button
+                type="button"
+                onClick={() => {
+                  const url = buildShareUrl(postedSnap.id, postedSnap.roomCode);
+                  if (navigator.share) {
+                    navigator.share({ title: 'Guess where this photo was taken', text: SHARE_TEXT, url }).catch(() => {});
+                  } else {
+                    navigator.clipboard?.writeText(url).then(() => showToast('Challenge link copied!')).catch(() => showToast(url));
+                  }
+                }}
+                style={{ minHeight: '48px', borderRadius: '16px', border: 0, background: 'linear-gradient(180deg, #ffd54f 0%, #ffb703 100%)', color: '#1b2738', fontWeight: 900, fontSize: '1rem', cursor: 'pointer', boxShadow: '0 4px 0 #c98600', fontFamily: 'inherit' }}
+              >
+                Share with friends
+              </button>
+              <a
+                href={`https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + ' ' + buildShareUrl(postedSnap.id, postedSnap.roomCode))}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: '48px', borderRadius: '16px', background: '#25d366', color: '#053118', fontWeight: 900, textDecoration: 'none', boxShadow: '0 4px 0 #128a43' }}
+              >
+                Send on WhatsApp
+              </a>
+              <button
+                type="button"
+                onClick={() => navigator.clipboard?.writeText(buildShareUrl(postedSnap.id, postedSnap.roomCode)).then(() => showToast('Challenge link copied!')).catch(() => showToast(buildShareUrl(postedSnap.id, postedSnap.roomCode)))}
+                style={{ minHeight: '46px', borderRadius: '16px', border: '1.5px solid rgba(255,255,255,0.35)', background: 'rgba(255,255,255,0.1)', color: '#fff', fontWeight: 800, cursor: 'pointer', fontFamily: 'inherit' }}
+              >
+                Copy link
+              </button>
+              <button
+                type="button"
+                onClick={() => setPostedSnap(null)}
+                style={{ minHeight: '44px', border: 0, background: 'none', color: '#cde2f5', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <StreetSnapUploadModal
         isOpen={showUpload}
         onClose={() => setShowUpload(false)}
         onCreated={(data) => {
           showToast(data.message || 'Snap submitted!');
+          if (data.snap?.id) {
+            setPostedSnap({ id: data.snap.id, roomCode: data.snap.roomCode || null, visibility: data.snap.visibility });
+          }
           if (data.snap?.visibility === 'room' && data.snap?.roomCode) {
             setSnaps((prev) => [data.snap, ...prev]);
             setIdx(0);

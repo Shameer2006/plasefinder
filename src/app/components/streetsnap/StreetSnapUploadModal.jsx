@@ -16,7 +16,7 @@ import StreetSnapAgreementModal from './StreetSnapAgreementModal';
 const LeafletPinPicker = dynamic(() => import('./LeafletPinPicker'), {
   ssr: false,
   loading: () => (
-    <div style={{ height: '210px', borderRadius: '14px', background: 'rgba(0,0,0,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.88rem', color: '#e8d9b5' }}>
+    <div style={{ height: '210px', borderRadius: '14px', background: 'rgba(0,0,0,0.25)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.88rem', color: '#cfe4f8' }}>
       Loading map...
     </div>
   ),
@@ -353,7 +353,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
     padding: '9px 12px',
     borderRadius: '10px',
     border: '1.5px solid rgba(255,255,255,0.2)',
-    background: 'rgba(24, 13, 6, 0.72)',
+    background: 'rgba(5, 25, 48, 0.72)',
     color: '#fff',
     fontFamily: 'inherit',
     fontSize: '0.88rem',
@@ -376,13 +376,13 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
           position: 'fixed',
           inset: 0,
           zIndex: 9950,
-          background: 'rgba(24, 13, 6, 0.88)',
+          background: 'rgba(4, 18, 38, 0.88)',
           backdropFilter: 'blur(8px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           padding: '12px',
-          fontFamily: 'Georgia, "Times New Roman", serif',
+          fontFamily: '"Outfit", system-ui, sans-serif',
         }}
       >
         <form
@@ -392,8 +392,8 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
             maxWidth: '490px',
             maxHeight: '94dvh',
             overflowY: 'auto',
-            background: 'linear-gradient(180deg, #3a2414 0%, #24160b 100%)',
-            border: '2px solid rgba(233, 181, 76, 0.45)',
+            background: 'linear-gradient(180deg, #0e4675 0%, #082f57 100%)',
+            border: '2px solid rgba(255, 201, 40, 0.45)',
             borderRadius: '26px',
             padding: '18px',
             color: '#fff',
@@ -406,10 +406,10 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
           {/* Header */}
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px' }}>
             <div>
-              <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 900, color: '#e9b54c' }}>
+              <h2 style={{ margin: 0, fontSize: '1.3rem', fontWeight: 900, color: '#ffc928' }}>
                 Snap &amp; Post Polaroid
               </h2>
-              <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#e8d9b5' }}>
+              <p style={{ margin: '2px 0 0', fontSize: '0.78rem', color: '#cde2f5' }}>
                 Just click a photo — location &amp; choices are auto-generated.
               </p>
             </div>
@@ -430,7 +430,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
               borderRadius: '16px',
               padding: '10px 10px 14px',
               boxShadow: '0 10px 28px rgba(0,0,0,0.35)',
-              color: '#3a2412',
+              color: '#17283d',
             }}
           >
             <div
@@ -439,7 +439,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                 ...(fullCam ? { inset: 0, height: '100dvh', zIndex: 10000, borderRadius: 0 } : { aspectRatio: '4 / 3', borderRadius: '10px' }),
                 width: '100%',
                 overflow: 'hidden',
-                background: '#14100a',
+                background: '#081f38',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -462,7 +462,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                       padding: '6px 12px',
                       borderRadius: '999px',
                       border: 0,
-                      background: 'rgba(24, 13, 6, 0.82)',
+                      background: 'rgba(8, 31, 56, 0.82)',
                       color: '#fff',
                       fontSize: '0.78rem',
                       fontWeight: 800,
@@ -494,18 +494,18 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                   )}
 
                   {cameraState === 'starting' && (
-                    <div style={{ color: '#e8d9b5', fontSize: '0.88rem', fontWeight: 700, textAlign: 'center', padding: '16px' }}>
+                    <div style={{ color: '#cde2f5', fontSize: '0.88rem', fontWeight: 700, textAlign: 'center', padding: '16px' }}>
                       Starting camera...
                     </div>
                   )}
 
                   {cameraState === 'error' && (
-                    <div style={{ color: '#e8d9b5', fontSize: '0.84rem', textAlign: 'center', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
+                    <div style={{ color: '#e2effc', fontSize: '0.84rem', textAlign: 'center', padding: '20px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '10px' }}>
                       <span>{cameraError}</span>
                       <button
                         type="button"
                         onClick={() => startCamera(facingMode)}
-                        style={{ padding: '7px 14px', borderRadius: '999px', border: '1px solid rgba(233,181,76,0.6)', background: 'rgba(233,181,76,0.18)', color: '#e9b54c', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'inherit' }}
+                        style={{ padding: '7px 14px', borderRadius: '999px', border: '1px solid rgba(255,201,40,0.6)', background: 'rgba(255,201,40,0.18)', color: '#ffc928', fontWeight: 800, fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'inherit' }}
                       >
                         Retry Camera
                       </button>
@@ -515,13 +515,12 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                   {fullCam && (
                     <>
                       <div aria-hidden="true" style={{ position: 'absolute', inset: 'calc(70px + env(safe-area-inset-top)) 22px calc(130px + env(safe-area-inset-bottom))', pointerEvents: 'none', zIndex: 3,
-                        background: 'linear-gradient(#e9b54c,#e9b54c) top left/34px 3px no-repeat, linear-gradient(#e9b54c,#e9b54c) top left/3px 34px no-repeat, linear-gradient(#e9b54c,#e9b54c) top right/34px 3px no-repeat, linear-gradient(#e9b54c,#e9b54c) top right/3px 34px no-repeat, linear-gradient(#e9b54c,#e9b54c) bottom left/34px 3px no-repeat, linear-gradient(#e9b54c,#e9b54c) bottom left/3px 34px no-repeat, linear-gradient(#e9b54c,#e9b54c) bottom right/34px 3px no-repeat, linear-gradient(#e9b54c,#e9b54c) bottom right/3px 34px no-repeat' }} />
-                      <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 2, background: 'radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(20,10,2,0.6) 100%)', mixBlendMode: 'multiply' }} />
+                        background: 'linear-gradient(#ffc928,#ffc928) top left/34px 3px no-repeat, linear-gradient(#ffc928,#ffc928) top left/3px 34px no-repeat, linear-gradient(#ffc928,#ffc928) top right/34px 3px no-repeat, linear-gradient(#ffc928,#ffc928) top right/3px 34px no-repeat, linear-gradient(#ffc928,#ffc928) bottom left/34px 3px no-repeat, linear-gradient(#ffc928,#ffc928) bottom left/3px 34px no-repeat, linear-gradient(#ffc928,#ffc928) bottom right/34px 3px no-repeat, linear-gradient(#ffc928,#ffc928) bottom right/3px 34px no-repeat' }} />
                       <button
                         type="button"
                         onClick={handleClose}
                         aria-label="Close camera"
-                        style={{ position: 'absolute', top: 'calc(14px + env(safe-area-inset-top))', left: '12px', zIndex: 6, minWidth: '44px', minHeight: '44px', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.35)', background: 'rgba(24, 13, 6, 0.72)', color: '#fff', fontSize: '1.3rem', fontWeight: 800, cursor: 'pointer' }}
+                        style={{ position: 'absolute', top: 'calc(14px + env(safe-area-inset-top))', left: '12px', zIndex: 6, minWidth: '44px', minHeight: '44px', borderRadius: '999px', border: '1px solid rgba(255,255,255,0.35)', background: 'rgba(8, 31, 56, 0.72)', color: '#fff', fontSize: '1.3rem', fontWeight: 800, cursor: 'pointer' }}
                       >
                         ×
                       </button>
@@ -543,7 +542,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                         padding: '6px 16px',
                         borderRadius: '999px',
                         border: '1px solid rgba(255,255,255,0.35)',
-                        background: 'rgba(24, 13, 6, 0.72)',
+                        background: 'rgba(8, 31, 56, 0.72)',
                         color: '#fff',
                         fontSize: '0.74rem',
                         fontWeight: 700,
@@ -571,7 +570,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                         height: fullCam ? '78px' : '64px',
                         borderRadius: '50%',
                         border: '4px solid #fff',
-                        background: '#e9b54c',
+                        background: '#ffc928',
                         boxShadow: '0 4px 18px rgba(0,0,0,0.45)',
                         cursor: 'pointer',
                         display: 'flex',
@@ -580,7 +579,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                         padding: 0,
                       }}
                     >
-                      <span style={{ width: '48px', height: '48px', borderRadius: '50%', border: '2px solid #3a2412', display: 'block' }} />
+                      <span style={{ width: '48px', height: '48px', borderRadius: '50%', border: '2px solid #17283d', display: 'block' }} />
                     </button>
                   )}
                 </>
@@ -589,7 +588,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
 
             {/* Polaroid footer strip showing auto-generated caption */}
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', marginTop: '10px', padding: '0 2px' }}>
-              <span style={{ fontSize: '0.86rem', fontWeight: 800, color: '#3a2412', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+              <span style={{ fontSize: '0.86rem', fontWeight: 800, color: '#17283d', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                 {caption || 'Can you guess where this snap was taken?'}
               </span>
             </div>
@@ -600,7 +599,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
               </div>
             ) : (
               <div style={{ marginTop: '6px', textAlign: 'center' }}>
-                <label style={{ fontSize: '0.75rem', color: '#5a3820', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer' }}>
+                <label style={{ fontSize: '0.75rem', color: '#0c3e62', fontWeight: 700, textDecoration: 'underline', cursor: 'pointer' }}>
                   <input type="file" accept="image/*" capture="environment" onChange={handleFile} hidden />
                   Or upload a photo from device
                 </label>
@@ -623,10 +622,10 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
             }}
           >
             <div style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-              <b style={{ color: locStatus === 'ready' ? '#6ee7b7' : '#e9b54c' }}>
+              <b style={{ color: locStatus === 'ready' ? '#6ee7b7' : '#ffc928' }}>
                 {locStatus === 'ready' ? 'Auto-Location:' : locStatus === 'locating' ? 'Locating...' : 'Location:'}
               </b>{' '}
-              <span style={{ color: '#e8d9b5' }}>
+              <span style={{ color: '#e6f2fc' }}>
                 {locStatus === 'ready'
                   ? `${locMessage}${privacyRadiusMeters > 0 ? ` (~${privacyRadiusMeters}m fuzzed)` : ''}`
                   : locMessage || 'Waiting for GPS...'}
@@ -637,7 +636,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                 <button
                   type="button"
                   onClick={applyAutoLocation}
-                  style={{ padding: '4px 9px', borderRadius: '8px', border: 0, background: 'rgba(233,181,76,0.22)', color: '#e9b54c', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit' }}
+                  style={{ padding: '4px 9px', borderRadius: '8px', border: 0, background: 'rgba(255,201,40,0.22)', color: '#ffc928', fontWeight: 700, fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'inherit' }}
                 >
                   Retry GPS
                 </button>
@@ -654,7 +653,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
 
           {showMapAdjust && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.76rem', color: '#e8d9b5' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: '0.76rem', color: '#cfe4f8' }}>
                 <span>Tap map to set or adjust location</span>
                 <select
                   value={privacyRadiusMeters}
@@ -672,7 +671,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
 
           {/* Mode Toggle: Choice-based vs Map-pin-based */}
           <div>
-            <span style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, marginBottom: '6px', color: '#e8d9b5' }}>
+            <span style={{ display: 'block', fontSize: '0.76rem', fontWeight: 700, marginBottom: '6px', color: '#cfe4f8' }}>
               Choose game style:
             </span>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -687,9 +686,9 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                   style={{
                     minHeight: '42px',
                     borderRadius: '12px',
-                    border: guessMode === m.id ? '2px solid #e9b54c' : '1.5px solid rgba(255,255,255,0.2)',
-                    background: guessMode === m.id ? 'rgba(233, 181, 76, 0.22)' : 'rgba(0,0,0,0.22)',
-                    color: guessMode === m.id ? '#e9b54c' : '#e8d9b5',
+                    border: guessMode === m.id ? '2px solid #ffc928' : '1.5px solid rgba(255,255,255,0.2)',
+                    background: guessMode === m.id ? 'rgba(255, 201, 40, 0.22)' : 'rgba(0,0,0,0.22)',
+                    color: guessMode === m.id ? '#ffc928' : '#e0eefc',
                     fontWeight: 800,
                     fontSize: '0.9rem',
                     cursor: 'pointer',
@@ -706,11 +705,11 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
           {guessMode === 'quiz' && quizOptions.every((o) => o.trim()) && (
             <div style={{ background: 'rgba(0,0,0,0.2)', borderRadius: '12px', padding: '10px', border: '1px solid rgba(255,255,255,0.12)' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#e8d9b5' }}>Auto-generated choices:</span>
+                <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#cfe4f8' }}>Auto-generated choices:</span>
                 <button
                   type="button"
                   onClick={handleShuffleQuizOptions}
-                  style={{ border: 0, background: 'rgba(255,255,255,0.12)', color: '#e9b54c', borderRadius: '7px', padding: '3px 8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
+                  style={{ border: 0, background: 'rgba(255,255,255,0.12)', color: '#ffc928', borderRadius: '7px', padding: '3px 8px', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}
                 >
                   Shuffle
                 </button>
@@ -729,7 +728,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                       whiteSpace: 'nowrap',
                       background: idx === correctOptionIndex ? 'rgba(16, 185, 129, 0.25)' : 'rgba(255,255,255,0.08)',
                       border: idx === correctOptionIndex ? '1px solid rgba(110, 231, 183, 0.55)' : '1px solid rgba(255,255,255,0.1)',
-                      color: idx === correctOptionIndex ? '#a7f3d0' : '#e8d9b5',
+                      color: idx === correctOptionIndex ? '#a7f3d0' : '#dbeafe',
                     }}
                   >
                     {idx === correctOptionIndex ? '✓ ' : ''}{opt}
@@ -746,7 +745,7 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
             style={{
               background: 'transparent',
               border: 0,
-              color: '#d9bf86',
+              color: '#a8d1f5',
               fontSize: '0.78rem',
               fontWeight: 700,
               cursor: 'pointer',
@@ -761,13 +760,13 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
           {showCustomize && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px', background: 'rgba(0,0,0,0.22)', borderRadius: '14px', padding: '12px', border: '1px solid rgba(255,255,255,0.12)' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: '3px', color: '#e8d9b5' }}>Caption</label>
+                <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: '3px', color: '#cfe4f8' }}>Caption</label>
                 <input style={inputStyle} value={caption} onChange={(e) => setCaption(e.target.value)} maxLength={80} placeholder="Auto-generated caption" />
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: '3px', color: '#e8d9b5' }}>Category</label>
+                  <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: '3px', color: '#cfe4f8' }}>Category</label>
                   <select style={inputStyle} value={category} onChange={(e) => setCategory(e.target.value)}>
                     {STREETSNAP_CATEGORIES.map((c) => (
                       <option key={c.id} value={c.id}>{c.label}</option>
@@ -775,14 +774,14 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                   </select>
                 </div>
                 <div>
-                  <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: '3px', color: '#e8d9b5' }}>Optional Clue (15 coins)</label>
+                  <label style={{ display: 'block', fontSize: '0.74rem', fontWeight: 700, marginBottom: '3px', color: '#cfe4f8' }}>Optional Clue (15 coins)</label>
                   <input style={inputStyle} value={hint} onChange={(e) => setHint(e.target.value)} maxLength={120} placeholder="Yellow awning..." />
                 </div>
               </div>
 
               {guessMode === 'quiz' && (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
-                  <span style={{ fontSize: '0.72rem', color: '#e8d9b5' }}>Edit auto-generated choices (select correct radio):</span>
+                  <span style={{ fontSize: '0.72rem', color: '#cfe4f8' }}>Edit auto-generated choices (select correct radio):</span>
                   {quizOptions.map((opt, i) => (
                     <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <input
@@ -814,8 +813,8 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                   style={{
                     padding: '9px',
                     borderRadius: '10px',
-                    border: visibility === 'public' ? '2px solid #c9954a' : '1px solid rgba(255,255,255,0.2)',
-                    background: visibility === 'public' ? 'rgba(201,149,74,0.22)' : 'rgba(0,0,0,0.2)',
+                    border: visibility === 'public' ? '2px solid #25a9e8' : '1px solid rgba(255,255,255,0.2)',
+                    background: visibility === 'public' ? 'rgba(37, 169, 232, 0.22)' : 'rgba(0,0,0,0.2)',
                     color: '#fff',
                     fontWeight: 700,
                     fontSize: '0.78rem',
@@ -831,8 +830,8 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
                   style={{
                     padding: '9px',
                     borderRadius: '10px',
-                    border: visibility === 'room' ? '2px solid #c9954a' : '1px solid rgba(255,255,255,0.2)',
-                    background: visibility === 'room' ? 'rgba(201,149,74,0.22)' : 'rgba(0,0,0,0.2)',
+                    border: visibility === 'room' ? '2px solid #25a9e8' : '1px solid rgba(255,255,255,0.2)',
+                    background: visibility === 'room' ? 'rgba(37, 169, 232, 0.22)' : 'rgba(0,0,0,0.2)',
                     color: '#fff',
                     fontWeight: 700,
                     fontSize: '0.78rem',
@@ -869,13 +868,13 @@ export default function StreetSnapUploadModal({ isOpen, onClose, onCreated }) {
               minHeight: '48px',
               borderRadius: '30px',
               border: 0,
-              background: '#e9b54c',
-              color: '#3a2412',
+              background: '#ffc928',
+              color: '#17283d',
               fontSize: '1rem',
               fontWeight: 900,
               cursor: submitting ? 'wait' : 'pointer',
               fontFamily: 'inherit',
-              boxShadow: '0 6px 18px rgba(233, 181, 76, 0.3)',
+              boxShadow: '0 6px 18px rgba(255, 201, 40, 0.3)',
             }}
           >
             {submitting ? 'Posting...' : 'Review Rules & Post Snap'}
