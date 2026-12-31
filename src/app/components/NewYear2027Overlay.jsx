@@ -30,23 +30,23 @@ const BURST_PALETTES = [
 const LAUNCH_SLOTS = [0.16, 0.25, 0.67, 0.77, 0.86, 0.94];
 
 const ROW_TOP = [
-  { ch: 'H', y: 0, r: 7 },
-  { ch: 'A', y: 3, r: 3.5 },
-  { ch: 'P', y: 4.5, r: 0 },
-  { ch: 'P', y: 3, r: -3.5 },
-  { ch: 'Y', y: 0, r: -7 },
+  { ch: 'H', y: 0, r: 7, c1: '#1cb849', c2: '#0e7a2e', id: 'g' },
+  { ch: 'A', y: 3.5, r: 3.5, c1: '#257df5', c2: '#1049a8', id: 'b' },
+  { ch: 'P', y: 5, r: 0, c1: '#f03440', c2: '#ad121d', id: 'r' },
+  { ch: 'P', y: 3.5, r: -3.5, c1: '#ff8e24', c2: '#c45604', id: 'o' },
+  { ch: 'Y', y: 0, r: -7, c1: '#933df0', c2: '#5c14a6', id: 'p' },
 ];
 
 const ROW_BOTTOM = [
-  { ch: 'N', y: 0, r: 8 },
-  { ch: 'E', y: 3, r: 5 },
-  { ch: 'W', y: 5.5, r: 2.5 },
+  { ch: 'N', y: 0, r: 8, c1: '#ff8e24', c2: '#c45604', id: 'o2' },
+  { ch: 'E', y: 3.5, r: 5, c1: '#933df0', c2: '#5c14a6', id: 'p2' },
+  { ch: 'W', y: 6.5, r: 2.5, c1: '#1cb849', c2: '#0e7a2e', id: 'g2' },
   { ch: null, gap: true },
-  { ch: 'Y', y: 6.5, r: 1 },
-  { ch: 'E', y: 6.5, r: -1 },
-  { ch: 'A', y: 5.5, r: -2.5 },
-  { ch: 'R', y: 3, r: -5 },
-  { ch: '2027', y: 0, r: -8, wide: true },
+  { ch: 'Y', y: 7.5, r: 1, c1: '#f03440', c2: '#ad121d', id: 'r2' },
+  { ch: 'E', y: 7.5, r: -1, c1: '#257df5', c2: '#1049a8', id: 'b2' },
+  { ch: 'A', y: 6.5, r: -2.5, c1: '#f5b922', c2: '#b87b04', id: 'y2' },
+  { ch: 'R', y: 3.5, r: -5, c1: '#933df0', c2: '#5c14a6', id: 'p3' },
+  { ch: '2027', y: 0, r: -8, wide: true, c1: '#173560', c2: '#0a1932', id: 'yr', goldText: true },
 ];
 
 function formatCountdown(ms) {
@@ -139,10 +139,10 @@ function DigitalLcdClock({ remainingMs, is2027 }) {
   );
 }
 
-function PennantFlag({ ch, wide = false, delay = 0, baseRot = 0, offsetY = 0, boost = false }) {
-  const w = wide ? 48 : 28;
-  const h = 32;
-  const gradId = wide ? 'ny27-navy-w' : 'ny27-navy-n';
+function PennantFlag({ ch, wide = false, delay = 0, baseRot = 0, offsetY = 0, boost = false, c1 = '#143058', c2 = '#07152b', gid = 'n', goldText = false }) {
+  const w = wide ? 64 : 37;
+  const h = 44;
+  const gradId = `ny27-fg-${gid}`;
   return (
     <span
       className={`ny27-flag-wrap${boost ? ' is-boost' : ''}`}
@@ -158,8 +158,8 @@ function PennantFlag({ ch, wide = false, delay = 0, baseRot = 0, offsetY = 0, bo
       <svg viewBox={`0 0 ${w} ${h}`} className="ny27-flag-svg">
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#143058" />
-            <stop offset="100%" stopColor="#07152b" />
+            <stop offset="0%" stopColor={c1} />
+            <stop offset="100%" stopColor={c2} />
           </linearGradient>
           <linearGradient id="ny27-gold-txt" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#fff7c2" />
@@ -168,28 +168,29 @@ function PennantFlag({ ch, wide = false, delay = 0, baseRot = 0, offsetY = 0, bo
           </linearGradient>
         </defs>
         <polygon
-          points={`1,1 ${w - 1},1 ${w - 1},${h - 1} ${w / 2},${h - 8} 1,${h - 1}`}
+          points={`1.5,1.5 ${w - 1.5},1.5 ${w - 1.5},${h - 1.5} ${w / 2},${h - 10} 1.5,${h - 1.5}`}
           fill={`url(#${gradId})`}
-          stroke="#e8bc50"
-          strokeWidth="1.5"
+          stroke={goldText ? '#f5c542' : '#ffffff'}
+          strokeWidth="2.2"
           strokeLinejoin="round"
         />
         <polygon
-          points={`3.5,3.5 ${w - 3.5},3.5 ${w - 3.5},${h - 4} ${w / 2},${h - 10} 3.5,${h - 4}`}
+          points={`4.5,4.5 ${w - 4.5},4.5 ${w - 4.5},${h - 5.5} ${w / 2},${h - 12.5} 4.5,${h - 5.5}`}
           fill="none"
-          stroke="rgba(255,219,112,0.8)"
-          strokeWidth="0.9"
+          stroke={goldText ? 'rgba(255,219,112,0.85)' : 'rgba(255,255,255,0.48)'}
+          strokeWidth="1"
           strokeLinejoin="round"
         />
         <text
           x={w / 2}
-          y={wide ? 18 : 19}
+          y={wide ? 25 : 26.5}
           textAnchor="middle"
-          fill="url(#ny27-gold-txt)"
-          fontSize={wide ? '13.5' : '16.5'}
+          fill={goldText ? 'url(#ny27-gold-txt)' : '#ffffff'}
+          fontSize={wide ? '18' : '22'}
           fontWeight="900"
           fontFamily="Outfit, system-ui, sans-serif"
           letterSpacing={wide ? '-0.4' : '0'}
+          style={{ filter: 'drop-shadow(0 1px 1px rgba(0,0,0,0.28))' }}
         >
           {ch}
         </text>
@@ -761,6 +762,9 @@ export default function NewYear2027Overlay({ containerRef }) {
                   baseRot={f.r}
                   delay={i * 0.16}
                   boost={flutterBoost}
+                  c1={f.c1}
+                  c2={f.c2}
+                  gid={f.id}
                 />
               ))}
             </span>
@@ -768,8 +772,8 @@ export default function NewYear2027Overlay({ containerRef }) {
           </span>
 
           <span className="ny27-row ny27-row-bot">
-            <svg viewBox="0 0 330 18" preserveAspectRatio="none" className="ny27-cord ny27-cord-bot" aria-hidden="true">
-              <path d="M6,2 Q165,19 324,2" fill="none" stroke="#ffd54f" strokeWidth="1.8" />
+            <svg viewBox="0 0 380 20" preserveAspectRatio="none" className="ny27-cord ny27-cord-bot" aria-hidden="true">
+              <path d="M6,2 Q190,21 374,2" fill="none" stroke="#ffd54f" strokeWidth="2.2" />
             </svg>
             <RibbonBow />
             <span className="ny27-flags">
@@ -785,6 +789,10 @@ export default function NewYear2027Overlay({ containerRef }) {
                     baseRot={f.r}
                     delay={0.25 + i * 0.11}
                     boost={flutterBoost}
+                    c1={f.c1}
+                    c2={f.c2}
+                    gid={f.id}
+                    goldText={f.goldText}
                   />
                 )
               )}
@@ -851,10 +859,10 @@ const NY_CSS = `
 @keyframes ny27-glow{from{opacity:.6;transform:scale(.92)}to{opacity:1;transform:scale(1.1)}}
 @media (max-width:700px){
   .ny27-garland{display:none}
-  .ny27-wrap{position:relative;top:auto;left:auto;transform:none;margin:-6px auto 10px;z-index:10;gap:6px}
-  .ny27-banner{transform:scale(0.88);transform-origin:top center;margin-bottom:-6px}
-  .ny27-clock{position:relative;top:auto;right:auto;margin:2px auto 6px;transform:scale(0.82);transform-origin:top center}
-  .ny27-celebrate-fab{position:fixed;right:14px;bottom:74px;width:48px;height:48px;z-index:35}
+  .ny27-wrap{position:absolute;top:56px;left:50%;transform:translateX(-50%);margin:0;z-index:12;gap:0}
+  .ny27-banner{transform:scale(0.66);transform-origin:top center;margin-bottom:-14px}
+  .ny27-clock{position:absolute;top:60px;right:10px;margin:0;transform:scale(0.56);transform-origin:top right;z-index:14}
+  .ny27-celebrate-fab{position:fixed;right:14px;bottom:18px;width:48px;height:48px;z-index:35}
 }
 @media (prefers-reduced-motion:reduce){
   .ny27-flag-wrap,.ny27-gbulb{animation:none}

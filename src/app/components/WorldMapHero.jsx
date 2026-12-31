@@ -106,12 +106,27 @@ const DESK_PINS = [
   { key: 'endless', label: 'Endless Mode', sub: 'Keep the streak', icon: 'star', c: '#7a25d4', bg: '#f4ecff', drop: { x: 1149, y: 477 }, lab: { x: 1124, y: 547, w: 128, h: 42 } },
 ];
 
+// Exact mobile canvas constants & pin geometry from html.html (337 × 843)
+const MOB_W = 337;
+const MOB_BASE_H = 843;
+const MOB_T = 270;
+
+const MOB_PINS = [
+  { key: 'flag', label: 'Flag\nGuesser', sub: 'Name the flag', icon: 'flag', c: '#15983a', bg: '#f3f8ee', drop: { x: 31.7, y: 285.7 }, lab: { x: 17.2, y: 340.7, w: 85, h: 45 } },
+  { key: 'outline', label: 'Outline\nGuesser', sub: 'Spot the shape', icon: 'globe', c: '#1462e0', bg: '#eaf2ff', drop: { x: 220.7, y: 271.0 }, lab: { x: 207.2, y: 322.7, w: 83, h: 44 } },
+  { key: 'single', label: 'Singleplayer', sub: 'Street View rounds', icon: 'street', c: '#e01f2b', bg: '#fff0ee', drop: { x: 265.3, y: 378.0 }, lab: { x: 249.3, y: 431.3, w: 88, h: 29 } },
+  { key: 'multi', label: 'Multiplayer', sub: 'Duels & matches', icon: 'people', c: '#f4780f', bg: '#fff4e6', drop: { x: 38.7, y: 433.3 }, lab: { x: 20.7, y: 486.7, w: 92, h: 30 } },
+  { key: 'daily', label: 'Daily\nChallenge', sub: 'New every day', icon: 'trophy', c: '#cd9408', bg: '#fdf2cf', drop: { x: 156.3, y: 433.3 }, lab: { x: 137.3, y: 488.0, w: 94, h: 46 } },
+  { key: 'endless', label: 'Endless\nMode', sub: 'Keep the streak', icon: 'star', c: '#7a25d4', bg: '#f4ecff', drop: { x: 260.7, y: 521.7 }, lab: { x: 246.7, y: 574.7, w: 84, h: 44 } },
+];
+
 export default function WorldMapHero({
   handlers, playedToday, streak, isQueuing, stats, onSettings, notificationsPanel,
   newYearChallengeAvailable = false,
 }) {
   const wrapRef = useRef(null);
   const [layout, setLayout] = useState({ scale: 1, W: DESK_W, H: DESK_H });
+  const [mobLayout, setMobLayout] = useState({ k: 1, H: MOB_BASE_H, f: 1, left: 0 });
   const [nyActive, setNyActive] = useState(false);
 
   useEffect(() => {
@@ -125,10 +140,18 @@ export default function WorldMapHero({
       const el = wrapRef.current;
       if (!el) return;
       const vw = el.clientWidth || window.innerWidth;
-      const vh = el.clientHeight || window.innerHeight;
-      if (vw < 701) return;
-      const k = Math.min(vw / DESK_W, vh / DESK_H);
-      setLayout({ scale: k, W: vw / k, H: vh / k });
+      const vh = window.innerHeight;
+      if (vw < 701) {
+        const k = Math.min(vw, 500) / MOB_W;
+        const H = vh / k;
+        const f = Math.min(1, Math.max(0.76, (H - MOB_T) / (MOB_BASE_H - MOB_T)));
+        const left = (vw - MOB_W * k) / 2;
+        setMobLayout({ k, H, f, left });
+        return;
+      }
+      const deskVh = el.clientHeight || vh;
+      const k = Math.min(vw / DESK_W, deskVh / DESK_H);
+      setLayout({ scale: k, W: vw / k, H: deskVh / k });
     };
     update();
     window.addEventListener('resize', update);
@@ -364,68 +387,121 @@ export default function WorldMapHero({
         </div>
       </div>
 
-      {/* ── Mobile Hero (<= 700px) ── */}
-      <div className="wmh-mob">
-        <div className="wmh-mob-head">
-          <div className="wmh-mob-mascot">
-            <Image src="/cheerful-mascot.png" alt="LostStreet explorer mascot" width={120} height={120} priority />
-          </div>
-          <div className="wmh-mob-sign">
-            <h1>LostStreet</h1>
-            <p>Explore the World One Guess at a Time!</p>
-          </div>
-        </div>
+      {/* ── Mobile Hero (<= 700px) — Exact portrait map layout from html.html ── */}
+      {(() => {
+        const baseDelta = (652 + 28 - MOB_T) * (mobLayout.f - 1);
+        const statsTop = Math.max(
+          Math.min(652 + baseDelta, mobLayout.H - 12 - 112 - 46),
+          MOB_T + (619 - MOB_T) * mobLayout.f + 6
+        );
+        const partyTop = statsTop + 112 + 8;
+        const mobStageH = Math.max(mobLayout.H, MOB_T + (MOB_BASE_H - MOB_T) * mobLayout.f, partyTop + 48);
+        return (
+          <div className="wmh-mob" style={{ height: `${mobStageH * mobLayout.k}px` }}>
+            <div
+              className="wmh-mob-stage"
+              style={{
+                width: `${MOB_W}px`,
+                height: `${mobStageH}px`,
+                transform: `scale(${mobLayout.k})`,
+                left: `${mobLayout.left}px`,
+              }}
+            >
+              {/* Top slice (0 -> 270px): unscaled mascot & scroll */}
+              <div
+                className="wmh-mob-slice"
+                style={{
+                  top: 0,
+                  height: `${MOB_T + 1}px`,
+                  backgroundImage: 'url(/hero-art-mobile.jpg)',
+                  backgroundSize: `${MOB_W}px ${MOB_BASE_H}px`,
+                }}
+              />
+              {/* Bottom slice (270 -> 843px): smoothly compressed map area */}
+              <div
+                className="wmh-mob-slice"
+                style={{
+                  top: `${MOB_T}px`,
+                  height: `${(MOB_BASE_H - MOB_T) * mobLayout.f}px`,
+                  backgroundImage: 'url(/hero-art-mobile.jpg)',
+                  backgroundSize: `${MOB_W}px ${MOB_BASE_H * mobLayout.f}px`,
+                  backgroundPosition: `0 ${-MOB_T * mobLayout.f}px`,
+                }}
+              />
 
-        <div className="wmh-grid" aria-label="Game modes">
-          {DESK_PINS.map((p) => {
-            const disabled = pinDisabled(p);
-            return (
-              <button
-                key={p.key}
-                type="button"
-                className={`wmh-card${disabled ? ' is-disabled' : ''}`}
-                style={{ '--c': p.c, '--bg': p.bg }}
-                onClick={disabled ? undefined : act[p.key]}
-                aria-disabled={disabled || undefined}
+              {/* Title inside parchment scroll */}
+              <div className="wmh-mob-title" style={{ left: '30px', top: '188px', width: '276px', height: '62px' }}>
+                <h1>LostStreet</h1>
+                <p>Explore. Guess. Discover.</p>
+              </div>
+
+              {/* 6 Interactive Teardrop Map Pins on the portrait world map */}
+              {MOB_PINS.map((p) => {
+                const disabled = pinDisabled(p);
+                const deltaY = (p.drop.y + 28 - MOB_T) * (mobLayout.f - 1);
+                const displayLabel = p.key === 'daily' && newYearChallengeAvailable ? 'New Year\n2027' : p.label;
+                return (
+                  <button
+                    key={p.key}
+                    type="button"
+                    className={`wmh-mob-pin${disabled ? ' is-disabled' : ''}`}
+                    style={{ '--c': p.c, '--bg': p.bg }}
+                    onClick={disabled ? undefined : act[p.key]}
+                    aria-disabled={disabled || undefined}
+                    aria-label={`${displayLabel.replace('\n', ' ')}: ${pinSub(p)}`}
+                  >
+                    <span
+                      className="wmh-mob-drop"
+                      style={{ left: `${p.drop.x}px`, top: `${p.drop.y + deltaY}px`, width: '56px', height: '56px' }}
+                    >
+                      <Icon name={p.icon} size={28} />
+                    </span>
+                    <span
+                      className="wmh-mob-lab"
+                      style={{ left: `${p.lab.x}px`, top: `${p.lab.y + deltaY}px`, width: `${p.lab.w}px`, height: `${p.lab.h}px` }}
+                    >
+                      {displayLabel.split('\n').map((line, i) => (
+                        <span key={i}>{line}{i === 0 && displayLabel.includes('\n') ? <br /> : null}</span>
+                      ))}
+                    </span>
+                  </button>
+                );
+              })}
+
+              {/* Glassmorphic Quick Stats Card (live user/store data) */}
+              <div
+                className="wmh-glass wmh-mob-stats ny27-no-fire"
+                style={{ left: '27px', top: `${statsTop}px`, width: '283px', height: '112px' }}
               >
-                <span className="wmh-mob-drop">
-                  <Icon name={p.icon} size={20} />
-                </span>
-                <span className="wmh-card-text">
-                  <strong>{pinLabel(p)}</strong>
-                  <small>{pinSub(p)}</small>
-                </span>
-              </button>
-            );
-          })}
-        </div>
+                <h3>
+                  <span style={{ color: '#ffc228', display: 'inline-flex' }}>
+                    <Icon name="bars" size={20} />
+                  </span>
+                  Quick Stats
+                </h3>
+                <div className="wmh-mob-row"><Icon name="map" size={13} /><span>Games Played</span><b>{stats.gamesPlayed}</b></div>
+                <div className="wmh-mob-row"><Icon name="pennant" size={13} /><span>Day Streak</span><b>{stats.streak}</b></div>
+                <div className="wmh-mob-row"><Icon name="shield" size={13} /><span>Coins</span><b>{stats.coins}</b></div>
+              </div>
 
-        <div className="wmh-mob-stats">
-          <h3>
-            <span style={{ color: '#ffc228', display: 'inline-flex' }}>
-              <Icon name="bars" size={18} />
-            </span>
-            Quick Stats
-          </h3>
-          <div className="wmh-mob-row"><span>Games Played</span><b>{stats.gamesPlayed}</b></div>
-          <div className="wmh-mob-row"><span>Day Streak</span><b>{stats.streak}</b></div>
-          <div className="wmh-mob-row"><span>Coins</span><b>{stats.coins}</b></div>
-        </div>
-
-        <div className="wmh-mob-actions">
-          <button type="button" onClick={handlers.onCreateParty}><Icon name="party" size={17} />Create Party</button>
-          <button type="button" onClick={handlers.onJoinParty}><Icon name="people" size={17} />Join Party</button>
-          <button type="button" onClick={handlers.onLeaderboard}><Icon name="trophy" size={17} />Leaderboard</button>
-          <button type="button" onClick={handlers.onGuides}><Icon name="book" size={17} />Guides</button>
-        </div>
-
-        <nav className="wmh-mnav" aria-label="Quick navigation">
-          <Link href="/" className="on"><Icon name="home" size={20} />Home</Link>
-          <button type="button" onClick={handlers.onLeaderboard}><Icon name="trophy" size={20} />Ranks</button>
-          <Link href="/about"><Icon name="info" size={20} />About</Link>
-          <Link href="/community"><Icon name="chat" size={20} />Community</Link>
-        </nav>
-      </div>
+              {/* Mobile Create Party & Join Party pill row */}
+              <div
+                className="wmh-mob-party ny27-no-fire"
+                style={{ left: '27px', top: `${partyTop}px`, width: '283px' }}
+              >
+                <button type="button" onClick={handlers.onCreateParty}>
+                  <Icon name="party" size={15} />
+                  Create Party
+                </button>
+                <button type="button" onClick={handlers.onJoinParty}>
+                  <Icon name="people" size={15} />
+                  Join Party
+                </button>
+              </div>
+            </div>
+          </div>
+        );
+      })()}
 
       {notificationsPanel}
     </section>
@@ -468,33 +544,27 @@ const CSS = `
 .wmh-ny-goal-r b{color:#0c3e62;font-weight:800;font-variant-numeric:tabular-nums}
 .wmh-mob{display:none}
 @media (max-width:700px){
-  .wmh-root{height:auto;min-height:100dvh;padding:66px 12px 74px;background:linear-gradient(180deg,#25a9e8 0%,#1d7ec4 50%,#0f4b86 100%);overflow:visible}
+  .wmh-root{height:auto;min-height:100dvh;padding:0;background:linear-gradient(180deg,#1a8ee2 0%,#1a8ee2 35%,#3f9a4c 100%);overflow-x:hidden;overflow-y:visible}
   .wmh-desk-wrap{display:none}
-  .wmh-mob{display:flex;flex-direction:column;gap:12px}
-  .wmh-mob-head{display:flex;align-items:center;gap:10px}
-  .wmh-mob-mascot{flex:0 0 78px;width:78px;filter:drop-shadow(0 6px 12px rgba(8,28,58,.35))}
-  .wmh-mob-mascot img{width:100%;height:auto;display:block}
-  .wmh-mob-sign{background:#fff7e0;border:2.5px solid #c9a15a;border-radius:14px;padding:10px 14px;box-shadow:0 4px 0 #b98a3e;transform:rotate(-1deg);flex:1}
-  .wmh-mob-sign h1{margin:0;font-size:1.45rem;line-height:1.05;font-weight:800;color:#c62f2f}
-  .wmh-mob-sign p{margin:3px 0 0;font-size:.82rem;font-weight:700;color:#5a3d12}
-  .wmh-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .wmh-card{display:flex;align-items:center;gap:10px;min-height:66px;padding:10px;border-radius:20px;border:1.5px solid var(--c);background:var(--bg);color:#141418;font:inherit;text-align:left;cursor:pointer;box-shadow:0 4px 10px rgba(8,36,72,.22)}
-  .wmh-card.is-disabled{opacity:.65;cursor:not-allowed}
-  .wmh-mob-drop{flex:0 0 38px;width:38px;height:38px;border-radius:50% 50% 0 50%;transform:rotate(45deg);background:var(--c);color:#fff;border:3.5px solid #fff;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 2px 2px #0004)}
+  .wmh-mob{display:block;position:relative;width:100%;overflow:hidden}
+  .wmh-mob-stage{position:absolute;top:0;transform-origin:0 0;overflow:hidden}
+  .wmh-mob-slice{position:absolute;left:0;width:337px;background-repeat:no-repeat;pointer-events:none}
+  .wmh-mob-title{position:absolute;text-align:center;color:#0d0d0f;pointer-events:none;z-index:2}
+  .wmh-mob-title h1{margin:0;font-weight:700;font-size:34px;line-height:38px;letter-spacing:-.01em}
+  .wmh-mob-title p{margin:0;font-size:13px;font-weight:600}
+  .wmh-mob-pin{position:static;background:none;border:0;padding:0;color:#141418;cursor:pointer;font:inherit}
+  .wmh-mob-pin.is-disabled{opacity:.68;cursor:not-allowed}
+  .wmh-mob-drop{position:absolute;display:flex;align-items:center;justify-content:center;background:var(--c);color:#fff;border:3.5px solid #fff;border-radius:50% 50% 0 50%;transform:rotate(45deg);z-index:2;filter:drop-shadow(0 3px 3px #0005);transition:translate .18s ease}
   .wmh-mob-drop svg{transform:rotate(-45deg)}
-  .wmh-card-text{display:flex;flex-direction:column;min-width:0}
-  .wmh-card-text strong{font-size:14px;font-weight:700;line-height:1.1}
-  .wmh-card-text small{font-size:.68rem;font-weight:600;color:#4a6385;margin-top:2px}
-  .wmh-mob-stats{padding:12px 19px;border-radius:20px;background:rgba(14,70,96,.86);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18)}
-  .wmh-mob-stats h3{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#ffc928}
-  .wmh-mob-row{display:flex;justify-content:space-between;font-size:13px;line-height:22px;font-weight:500}
-  .wmh-mob-row b{font-weight:700;font-size:14px}
-  .wmh-mob-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-  .wmh-mob-actions button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:30px;border:1px solid rgba(255,255,255,.22);background:#082f57cc;color:#fff;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
-  .wmh-mnav{position:fixed;left:5px;right:5px;bottom:0;height:54px;display:flex;background:rgba(14,52,82,.96);backdrop-filter:blur(10px);border-radius:18px 18px 0 0;z-index:30;padding:3px 5px}
-  .wmh-mnav a,.wmh-mnav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:10.5px;font-weight:600;border-radius:12px;position:relative;color:#cfe0ff;text-decoration:none;background:none;border:0;font-family:inherit;cursor:pointer}
-  .wmh-mnav a.on{color:#ffc928;background:#ffffff10}
-  .wmh-mnav a.on:after{content:"";position:absolute;bottom:-1px;width:60px;height:3px;border-radius:3px;background:#ffc928}
+  .wmh-mob-lab{position:absolute;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:var(--bg);color:#141418;border:1.5px solid var(--c);border-radius:24px;font-weight:700;font-size:13px;line-height:1.08;padding:2px 6px;box-shadow:0 3px 8px #0004;z-index:3;transition:translate .18s ease;white-space:nowrap}
+  .wmh-mob-pin:active .wmh-mob-drop,.wmh-mob-pin:active .wmh-mob-lab{translate:0 -4px}
+  .wmh-mob-stats{position:absolute;padding:10px 19px;border-radius:20px;background:rgba(14,70,96,.86);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.16);z-index:4}
+  .wmh-mob-stats h3{margin:0 0 6px;display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:#fff}
+  .wmh-mob-row{display:flex;align-items:center;gap:7px;font-size:12.5px;line-height:20px;font-weight:500;color:#fff}
+  .wmh-mob-row b{margin-left:auto;font-weight:700;font-size:13.5px}
+  .wmh-mob-party{position:absolute;display:grid;grid-template-columns:1fr 1fr;gap:8px;z-index:4}
+  .wmh-mob-party button{display:flex;align-items:center;justify-content:center;gap:6px;height:36px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(12,62,98,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-family:inherit;font-weight:700;font-size:12.5px;cursor:pointer;box-shadow:0 4px 12px rgba(6,28,58,.28)}
+  .wmh-mob-party button:active{transform:scale(0.97)}
 }
 @media (prefers-reduced-motion:reduce){.wmh-drop,.wmh-lab,.wmh-btn{transition:none}}
 `;
