@@ -187,6 +187,12 @@ To achieve high organic visibility and maintain Google AdSense partner complianc
 - **AI Readability Files**: `public/llms.txt` and `public/llms-full.txt` structured according to llmstxt.org conventions for LLM indexing.
 - **Verified AdSense Setup**: Client publisher ID `ca-pub-1006713173738488` configured in `layout.js` metadata and script tags.
 
+### 3.10 New Year 2027 Seasonal Feature
+- **Homepage celebration** (`NewYear2027Overlay.jsx`): Local-time countdown and a hero-scoped canvas for brief fireworks and tap crackers. Sound is opt-in and synthesized with Web Audio; reduced-motion preferences disable the animation. The theme runs December 31, 2026 through January 7, 2027.
+- **Daily challenge** (`newYear2027.js`, `locationManager.js`): January 1–7 selects one curated Street View location per local day, rotating through Sydney, Dubai, Times Square, and Chennai Marina. The challenge flag is transient and is not added to Zustand persistence.
+- **Rewards**: The first completed game in 2027 doubles its earned gameplay coins; the claim is recorded in browser storage and, for signed-in players, the user profile. A first daily-reward claim during New Year week unlocks the Class of 2027 badge.
+- **Resolution card** (`NewYearGoalsCard.jsx`): Goal selections are saved in browser local storage and are offered from December 31, 2026 through 2027.
+
 ---
 
 ## 4. Chronological Evolution & Previous Changes
@@ -220,6 +226,7 @@ This section records every major change, refactoring phase, and critical bugfix 
 | **`1151536`** | **Flag Game Evolution** | Overhauled `FlagGame.js` and created `FlagPinMap.jsx`. Introduced 3 distinct difficulty modes (Easy: 4 choices, Medium: alternating map/choices, Hard: 100% map pin). |
 | **Session Update** | **White Editorial Theme & Zero-Emoji Redesign** | Redesigned `flag-guesser`, `leaderboard`, and all trust/legal pages (`contact`, `disclaimer`, `privacy`, `terms`, `cookies`) into a cohesive white blog-editorial aesthetic (`#fafafa` canvas, `#ffffff` cards, `#111827` typography, `#e5e7eb` borders). Enforced strict zero-emoji policy replacing symbols with inline SVGs. Preserved all GDPR/CCPA, Google AdSense DART cookie disclosures, and interactive features. |
 | **Session Update** | **Google AdSense Partner Compliance & Readiness Fixes** | 1) Built interactive GDPR/CCPA Cookie Consent Manager (`CookieConsentBanner.jsx`) with Google Consent Mode v2 default denial and preference modal. 2) Replaced fake contact form with real `/api/contact` API (Firestore persistence + Nodemailer notification + reference tracking + direct fallback). 3) Added `google-anno-skip` protection across all interactive game canvases and controls to prevent intrusive Auto Ads. 4) Enhanced About and Guide attribution with named leadership (Shameer), sources/citations, and substantiated dataset methodology. 5) Secured `/api/locations` against serverless 500 cold starts with emergency fallbacks and `outputFileTracingIncludes`. |
+| **Session Update** | **New Year 2027 Campaign** | Added the local-time homepage celebration, curated New Year daily challenge, one-time first-game coin bonus, Class of 2027 daily-reward badge, and browser-saved resolution goals. Decorations expire after January 7, 2027. |
 
 
 ---

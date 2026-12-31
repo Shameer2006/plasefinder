@@ -2,6 +2,7 @@
 import { useGameStore } from '@/lib/store';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { sounds } from '@/lib/sounds';
+import { isIn2027 } from '@/lib/newYear2027';
 
 function getDistanceFromLatLonInKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -119,6 +120,7 @@ export default function ResultScreen() {
   const [levelUpData, setLevelUpData] = useState(null);
   const [isMobile, setIsMobile] = useState(false);
   const [isCollectingXp, setIsCollectingXp] = useState(false);
+  const [newYearBonusCoins, setNewYearBonusCoins] = useState(0);
   const [showScoreBounce, setShowScoreBounce] = useState(false);
   const [showParticles, setShowParticles] = useState(false);
   const [isNewBestScore, setIsNewBestScore] = useState(false);
@@ -129,6 +131,7 @@ export default function ResultScreen() {
   const [countdown, setCountdown] = useState(COUNTDOWN_SECONDS);
   const [countdownPaused, setCountdownPaused] = useState(false);
   const countdownRef = useRef(null);
+  const finishStartedRef = useRef(false);
 
   const isFinalRound = isDailyChallenge ? true : (lives <= 0);
   const isChoiceMode = difficulty === 'EASY' || (difficulty === 'MEDIUM' && currentRound % 2 !== 0);
@@ -250,6 +253,8 @@ export default function ResultScreen() {
   };
 
   const handleFinish = async () => {
+    if (finishStartedRef.current) return;
+    finishStartedRef.current = true;
     setIsCollectingXp(true);
     const totalScore = score + roundScore;
     const xpEarned = Math.floor(totalScore / 10);
@@ -257,7 +262,32 @@ export default function ResultScreen() {
     // Gameplay coin reward: +1 coin per 1000 pts (min 5), +5 for bullseye
     const scoreCoins = Math.max(5, Math.floor(totalScore / 1000));
     const bullseyeCoins = (roundScore >= 4950) ? 5 : 0;
-    const coinsEarned = scoreCoins + bullseyeCoins;
+    const baseCoinsEarned = scoreCoins + bullseyeCoins;
+    const uid = user?.uid || userProfile?.uid || 'guest';
+    const bonusKey = `loststreet_new_year_2027_first_game_${uid}`;
+    let alreadyClaimed = !!userProfile?.newYear2027FirstGameBonusClaimed;
+    if (isIn2027()) {
+      try {
+        alreadyClaimed ||= localStorage.getItem(bonusKey) === 'true';
+      } catch (error) {
+        console.warn('Could not check the 2027 first-game bonus in browser storage:', error);
+      }
+    }
+    const earnedNewYearBonus = isIn2027() && !alreadyClaimed;
+    const newYearBonus = earnedNewYearBonus ? baseCoinsEarned : 0;
+    const coinsEarned = baseCoinsEarned + newYearBonus;
+    setNewYearBonusCoins(newYearBonus);
+
+    if (earnedNewYearBonus) {
+      try {
+        localStorage.setItem(bonusKey, 'true');
+      } catch (error) {
+        console.warn('Could not save the 2027 first-game bonus in browser storage:', error);
+      }
+      if (setUserProfile) {
+        setUserProfile(prev => ({ ...(prev || {}), newYear2027FirstGameBonusClaimed: true }));
+      }
+    }
 
     addCoins(coinsEarned);
     const currentCoins = userProfile?.coins !== undefined ? userProfile.coins : 50;
@@ -265,8 +295,12 @@ export default function ResultScreen() {
     if (setUserProfile) {
       setUserProfile(prev => ({ ...(prev || {}), coins: nextCoins }));
     }
-    const targetUid = user?.uid || userProfile?.uid || 'guest';
-    updateUserCoins(targetUid, nextCoins);
+    const targetUid = uid;
+    updateUserCoins(
+      targetUid,
+      nextCoins,
+      earnedNewYearBonus ? { newYear2027FirstGameBonusClaimed: true } : undefined
+    );
 
     if (gameMode !== 'ENDLESS') {
       saveGameResult(totalScore, difficulty, maxRounds);
@@ -427,6 +461,11 @@ export default function ResultScreen() {
           <div style={{ fontSize: isMobile ? '2.8rem' : '4.2rem', fontWeight: 900, color: 'white', textShadow: '0 5px 15px rgba(0,0,0,0.5)' }}>
             +<AnimatedCounter target={xpEarned} duration={1500} /> <span style={{ fontSize: '0.6em', color: '#fbbf24' }}>XP</span>
           </div>
+          {newYearBonusCoins > 0 && (
+            <p role="status" style={{ margin: '16px 0 0', color: '#fef08a', fontWeight: 800 }}>
+              2027 first-game bonus: 2× coins (+{newYearBonusCoins})
+            </p>
+          )}
         </div>
       </div>
     );
