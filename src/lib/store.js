@@ -24,6 +24,7 @@ export const useGameStore = create(
       isRareRound: false,
       rareMultiplier: 1,
       isDailyChallenge: false,
+      isNewYearChallenge: false,
       currentStreak: 0,
       bestStreak: 0,
       currentEndlessStreak: 0,
@@ -56,9 +57,10 @@ export const useGameStore = create(
       nextRound: () => set((state) => ({ currentRound: state.currentRound + 1, usedHint: false, fiftyFiftyUsed: false, googleSearchUsed: false, circleSearchesUsed: 0, circleSearchActive: false, circleSearchHints: [], isRareRound: false, rareMultiplier: 1 })),
       loseLife: () => set((state) => ({ lives: Math.max(0, state.lives - 1) })),
       setMaxRounds: (rounds) => set({ maxRounds: rounds }),
-      resetGame: () => set({ gameState: 'MENU', gameMode: 'CLASSIC', score: 0, currentRound: 1, maxRounds: 5, lives: 5, maxLives: 5, userGuess: null, usedHint: false, fiftyFiftyUsed: false, googleSearchUsed: false, circleSearchesUsed: 0, circleSearchActive: false, circleSearchHints: [], isRareRound: false, rareMultiplier: 1, isDailyChallenge: false, currentStreak: 0, currentEndlessStreak: 0, bestEndlessStreakThisSession: 0 }),
+      resetGame: () => set({ gameState: 'MENU', gameMode: 'CLASSIC', score: 0, currentRound: 1, maxRounds: 5, lives: 5, maxLives: 5, userGuess: null, usedHint: false, fiftyFiftyUsed: false, googleSearchUsed: false, circleSearchesUsed: 0, circleSearchActive: false, circleSearchHints: [], isRareRound: false, rareMultiplier: 1, isDailyChallenge: false, isNewYearChallenge: false, currentStreak: 0, currentEndlessStreak: 0, bestEndlessStreakThisSession: 0 }),
       setRareRound: (isRare, multiplier = 1) => set({ isRareRound: isRare, rareMultiplier: multiplier }),
       setIsDailyChallenge: (val) => set({ isDailyChallenge: val }),
+      setIsNewYearChallenge: (val) => set({ isNewYearChallenge: !!val }),
       setCurrentStreak: (val) => set((state) => ({
         currentStreak: val,
         bestStreak: Math.max(state.bestStreak || 0, val)
