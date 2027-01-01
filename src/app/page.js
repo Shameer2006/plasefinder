@@ -117,6 +117,10 @@ export default function Home() {
     return () => clearInterval(tick);
   }, [isQueuing, queueType]);
 
+  // Refs to keep browser history 1-click-back to Home (prevents infinite #LOADING/#EXPLORING Back loop)
+  const handlingPopStateRef = useRef(false);
+  const prevGameStateRef = useRef('MENU');
+
   // Always reset to MENU on fresh page load/launch, or launch FLAG_GAME / OUTLINE_GAME if requested
   useEffect(() => {
     const params = typeof window !== 'undefined' ? new URLSearchParams(window.location.search) : null;
@@ -126,26 +130,31 @@ export default function Home() {
     const isOutlineDirect = initialHash === 'OUTLINE_GAME' || params?.get('play') === 'outline' || params?.get('mode') === 'outline';
 
     if (isFlagDirect) {
+      prevGameStateRef.current = 'FLAG_GAME';
       setGameState('FLAG_GAME');
     } else if (isOutlineDirect) {
+      prevGameStateRef.current = 'OUTLINE_GAME';
       setGameState('OUTLINE_GAME');
     } else {
+      prevGameStateRef.current = 'MENU';
       setGameState('MENU');
       if (typeof window !== 'undefined' && window.location.hash) {
-        window.history.replaceState(null, '', window.location.pathname);
+        window.history.replaceState({ gameState: 'MENU' }, '', window.location.pathname + window.location.search);
       }
     }
 
     const handlePopState = () => {
+      handlingPopStateRef.current = true;
       const hash = window.location.hash.replace('#', '');
-      if (hash && (
-        ['MENU', 'LOADING', 'EXPLORING', 'RESULT', 'FLAG_GAME', 'OUTLINE_GAME'].includes(hash) ||
-        hash.startsWith('MULTIPLAYER_') ||
-        hash.startsWith('PARTY_LOBBY_')
-      )) {
+      // Clicking Back from an active game always returns cleanly to Home (MENU),
+      // never trapping the user inside internal #LOADING / #EXPLORING / #RESULT states.
+      if (hash === 'FLAG_GAME' || hash === 'OUTLINE_GAME') {
         setGameState(hash);
       } else {
         setGameState('MENU');
+        if (window.location.hash) {
+          window.history.replaceState({ gameState: 'MENU' }, '', window.location.pathname + window.location.search);
+        }
       }
     };
     window.addEventListener('popstate', handlePopState);
@@ -163,10 +172,29 @@ export default function Home() {
   }, [setGameState]);
 
   useEffect(() => {
+    const prev = prevGameStateRef.current;
+    prevGameStateRef.current = gameState;
+
+    // Never re-push history when reacting to Chrome Back/Forward (popstate)
+    if (handlingPopStateRef.current) {
+      handlingPopStateRef.current = false;
+      return;
+    }
+
+    if (typeof window === 'undefined') return;
+
+    const cleanUrl = window.location.pathname + window.location.search;
     if (gameState !== 'MENU') {
-      window.history.pushState({ gameState }, '', `#${gameState}`);
-    } else if (typeof window !== 'undefined' && window.location.hash) {
-      window.history.pushState({ gameState: 'MENU' }, '', window.location.pathname);
+      if (prev === 'MENU') {
+        // Entering a game from Home: push exactly ONE history entry so Back goes straight home
+        window.history.pushState({ gameState }, '', `${cleanUrl}#${gameState}`);
+      } else {
+        // Internal round transitions (LOADING -> EXPLORING -> RESULT): replace, never pile up!
+        window.history.replaceState({ gameState }, '', `${cleanUrl}#${gameState}`);
+      }
+    } else if (window.location.hash) {
+      // Returning to Home via in-app button: clear hash cleanly without stacking entries
+      window.history.replaceState({ gameState: 'MENU' }, '', cleanUrl);
     }
   }, [gameState]);
 

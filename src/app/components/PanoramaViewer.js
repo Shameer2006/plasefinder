@@ -4,38 +4,31 @@ import { useState, useEffect, useRef, useCallback } from 'react';
 
 export default function PanoramaViewer({ onStaticImageReady }) {
   const { currentLocation, circleSearchActive } = useGameStore();
-  const [loading, setLoading] = useState(true);
   const [hasLoaded, setHasLoaded] = useState(false);
-  const [staticSrc, setStaticSrc] = useState(null);
   const [staticLoaded, setStaticLoaded] = useState(false);
-  const iframeRef = useRef(null);
   const staticImgRef = useRef(null);
-  const prevLocationRef = useRef(null);
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  const lat = currentLocation?.lat;
+  const lng = currentLocation?.lng;
+  const heading = currentLocation?.heading ?? 210;
+  const pitch = currentLocation?.pitch ?? 10;
+  const hasCoords = lat != null && lng != null;
+  const locationKey = hasCoords ? `${lat}-${lng}-${heading}-${pitch}` : '';
+  const embedSrc = hasCoords && apiKey
+    ? `https://www.google.com/maps/embed/v1/streetview?key=${apiKey}&location=${lat},${lng}&heading=${heading}&pitch=${pitch}&fov=100`
+    : '';
+  const staticSrc = hasCoords
+    ? `/api/streetview?lat=${lat}&lng=${lng}&heading=${heading}&pitch=${pitch}&fov=100`
+    : null;
 
-  // We only run this effect when currentLocation changes
+  // Reset fade-in flags whenever the location changes (never mutate iframe.src,
+  // because mutating src after mount pushes an extra Chrome Back history entry!)
   useEffect(() => {
-    if (!currentLocation || !apiKey || !iframeRef.current) return;
-
-    const { lat, lng, heading = 210, pitch = 10 } = currentLocation;
-    const locationKey = `${lat}-${lng}`;
-    const locationChanged = prevLocationRef.current !== locationKey;
-
-    if (locationChanged || !prevLocationRef.current) {
-      setLoading(true);
-      setHasLoaded(false); // Hide iframe during load
-      setStaticLoaded(false);
-      
-      const newSrc = `https://www.google.com/maps/embed/v1/streetview?key=${apiKey}&location=${lat},${lng}&heading=${heading}&pitch=${pitch}&fov=100`;
-      iframeRef.current.src = newSrc;
-      
-      // Also pre-fetch the static image for Circle to Search
-      setStaticSrc(`/api/streetview?lat=${lat}&lng=${lng}&heading=${heading}&pitch=${pitch}&fov=100`);
-      
-      prevLocationRef.current = locationKey;
-    }
-  }, [currentLocation, apiKey]);
+    if (!locationKey) return;
+    setHasLoaded(false);
+    setStaticLoaded(false);
+  }, [locationKey]);
 
   // Notify parent when static image is ready
   const handleStaticLoad = useCallback(() => {
@@ -59,30 +52,30 @@ export default function PanoramaViewer({ onStaticImageReady }) {
 
   return (
     <div className="google-anno-skip" style={{ width: '100%', height: '100%', position: 'absolute', inset: 0, backgroundColor: '#1a1a2e', overflow: 'hidden' }}>
-      {/* Interactive iframe — always visible, pointer events disabled during circle search */}
-      <iframe
-        ref={iframeRef}
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          width: '100vw',
-          height: 'calc(100vh + 300px)',
-          transform: 'translateY(-285px)',
-          zIndex: 1,
-          border: 'none',
-          backgroundColor: '#1a1a2e',
-          opacity: hasLoaded ? 1 : 0,
-          transition: 'opacity 0.5s ease-in-out',
-          pointerEvents: circleSearchActive ? 'none' : 'auto',
-        }}
-        allowFullScreen
-        referrerPolicy="no-referrer-when-downgrade"
-        onLoad={() => {
-          setLoading(false);
-          setHasLoaded(true);
-        }}
-      ></iframe>
+      {/* Keyed iframe with initial src: prevents Chrome from pushing extra about:blank -> embed history entries */}
+      {embedSrc && (
+        <iframe
+          key={locationKey}
+          src={embedSrc}
+          style={{
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            width: '100vw',
+            height: 'calc(100vh + 300px)',
+            transform: 'translateY(-285px)',
+            zIndex: 1,
+            border: 'none',
+            backgroundColor: '#1a1a2e',
+            opacity: hasLoaded ? 1 : 0,
+            transition: 'opacity 0.5s ease-in-out',
+            pointerEvents: circleSearchActive ? 'none' : 'auto',
+          }}
+          allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
+          onLoad={() => setHasLoaded(true)}
+        ></iframe>
+      )}
 
       {/* Same-origin static image — hidden, only used for canvas cropping data */}
       {staticSrc && (
