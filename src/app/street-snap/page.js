@@ -4,6 +4,8 @@ import StreetSnapClient from '@/app/components/streetsnap/StreetSnapClient';
 import { SiteFooter } from '@/app/components/SiteShell';
 
 export const metadata = {
+  // Hidden from search until StreetSnap moderation has been running for a while
+  robots: { index: false, follow: true },
   title: 'StreetSnap — Guess the Location from Real Polaroid Photos | LostStreet',
   description:
     'Explore real Polaroid snapshots on Street TV, guess the location by 4-choice quiz or map pin, and share your own street corner with friends — free and login-free on LostStreet.',
