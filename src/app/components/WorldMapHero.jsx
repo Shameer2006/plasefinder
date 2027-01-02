@@ -2,8 +2,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
-import NewYear2027Overlay from './NewYear2027Overlay';
-import { isNewYearThemeActive } from '@/lib/newYear2027';
 
 /**
  * Interactive world-map home hero built from the clean illustrated map artwork
@@ -122,19 +120,10 @@ const MOB_PINS = [
 
 export default function WorldMapHero({
   handlers, playedToday, streak, isQueuing, stats, onSettings, notificationsPanel,
-  newYearChallengeAvailable = false,
 }) {
   const wrapRef = useRef(null);
   const [layout, setLayout] = useState({ scale: 1, W: DESK_W, H: DESK_H });
   const [mobLayout, setMobLayout] = useState({ k: 1, H: MOB_BASE_H, f: 1, left: 0 });
-  const [nyActive, setNyActive] = useState(false);
-
-  useEffect(() => {
-    setNyActive(isNewYearThemeActive());
-    const t = setInterval(() => setNyActive(isNewYearThemeActive()), 60000);
-    return () => clearInterval(t);
-  }, []);
-
   useEffect(() => {
     const update = () => {
       const el = wrapRef.current;
@@ -170,15 +159,12 @@ export default function WorldMapHero({
   const pinSub = (p) => {
     if (p.key === 'daily') {
       if (playedToday) return 'Played today';
-      if (newYearChallengeAvailable) return 'Around the World';
       return streak > 0 ? `${streak} day streak` : p.sub;
     }
     if (p.key === 'multi' && isQueuing) return 'Searching... tap to cancel';
     return p.sub;
   };
-  const pinLabel = (p) => p.key === 'daily' && newYearChallengeAvailable
-    ? 'New Year 2027'
-    : p.label;
+  const pinLabel = (p) => p.label;
   const pinDisabled = (p) => p.key === 'daily' && playedToday;
 
   const { scale, W, H } = layout;
@@ -197,7 +183,6 @@ export default function WorldMapHero({
   return (
     <section className="wmh-root" ref={wrapRef} aria-label="LostStreet World Map">
       <style>{CSS}</style>
-      <NewYear2027Overlay containerRef={wrapRef} />
 
       {/* ── Desktop Interactive Stage (1282×862 coordinate system over clean /hero-art-1.jpeg) ── */}
       <div className="wmh-desk-wrap" aria-hidden={false}>
@@ -252,74 +237,43 @@ export default function WorldMapHero({
                 >
                   {pinLabel(p)}
                 </span>
-                {p.key === 'daily' && nyActive && (
-                  <span
-                    className="wmh-ny-daily ny27-no-fire"
-                    style={{ ...posPin(p, { x: 686, y: 530 }) }}
-                  >
-                    <strong>NEW YEAR AROUND THE WORLD</strong>
-                    <small>Sydney &bull; Dubai &bull; Times Square &bull; Chennai Marina</small>
-                  </span>
-                )}
               </button>
             );
           })}
 
           {/* Glassmorphic Quick Stats Card (live user/store data) */}
           <div
-            className="wmh-glass wmh-stats ny27-no-fire"
+            className="wmh-glass wmh-stats"
             style={{
               left: '24px',
-              top: `${(nyActive ? 482 : 496) + ((nyActive ? 482 : 496) + 74) * (H / DESK_H - 1)}px`,
+              top: `${496 + (496 + 74) * (H / DESK_H - 1)}px`,
               width: '259px',
-              height: nyActive ? '144px' : '165px',
-              padding: nyActive ? '13px 19px' : '17px 21px',
+              height: '165px',
+              padding: '17px 21px',
             }}
           >
-            <h3 style={{ marginBottom: nyActive ? '6px' : '11px' }}>
+            <h3 style={{ marginBottom: '11px' }}>
               <span style={{ color: '#ffc228', display: 'inline-flex' }}>
-                <Icon name="bars" size={nyActive ? 22 : 25} />
+                <Icon name="bars" size={25} />
               </span>
               Quick Stats
             </h3>
-            <div className="wmh-row" style={{ lineHeight: nyActive ? '27px' : '32px' }}>
+            <div className="wmh-row" style={{ lineHeight: '32px' }}>
               <Icon name="map" size={16} />
               <span>Games Played</span>
               <b>{stats.gamesPlayed}</b>
             </div>
-            <div className="wmh-row" style={{ lineHeight: nyActive ? '27px' : '32px' }}>
+            <div className="wmh-row" style={{ lineHeight: '32px' }}>
               <Icon name="pennant" size={16} />
               <span>Day Streak</span>
               <b>{stats.streak}</b>
             </div>
-            <div className="wmh-row" style={{ lineHeight: nyActive ? '27px' : '32px' }}>
+            <div className="wmh-row" style={{ lineHeight: '32px' }}>
               <Icon name="shield" size={16} />
               <span>Coins</span>
               <b>{stats.coins}</b>
             </div>
           </div>
-
-          {/* Compact parchment My Goal for 2027 card tucked under Quick Stats */}
-          {nyActive && (
-            <div
-              className="wmh-ny-goal ny27-no-fire"
-              style={{
-                left: '24px',
-                top: `${636 + (636 + 40) * (H / DESK_H - 1)}px`,
-                width: '259px',
-              }}
-            >
-              <div className="wmh-ny-goal-h">🎯 My Goal for 2027</div>
-              <div className="wmh-ny-goal-r">
-                <span>• Guess 100 places</span>
-                <b>[{Math.min(100, stats.gamesPlayed || 0)}/100]</b>
-              </div>
-              <div className="wmh-ny-goal-r">
-                <span>• Reach level 10</span>
-                <b>[Lv {Math.max(1, Math.floor((stats.gamesPlayed || 0) / 5) + 1)}]</b>
-              </div>
-            </div>
-          )}
 
           {/* Bottom-left Settings & Help glass buttons */}
           <button
@@ -439,7 +393,7 @@ export default function WorldMapHero({
               {MOB_PINS.map((p) => {
                 const disabled = pinDisabled(p);
                 const deltaY = (p.drop.y + 28 - MOB_T) * (mobLayout.f - 1);
-                const displayLabel = p.key === 'daily' && newYearChallengeAvailable ? 'New Year\n2027' : p.label;
+                const displayLabel = p.label;
                 return (
                   <button
                     key={p.key}
@@ -470,7 +424,7 @@ export default function WorldMapHero({
 
               {/* Glassmorphic Quick Stats Card (live user/store data) */}
               <div
-                className="wmh-glass wmh-mob-stats ny27-no-fire"
+                className="wmh-glass wmh-mob-stats"
                 style={{ left: '27px', top: `${statsTop}px`, width: '283px', height: '112px' }}
               >
                 <h3>
@@ -486,7 +440,7 @@ export default function WorldMapHero({
 
               {/* Mobile Create Party & Join Party pill row */}
               <div
-                className="wmh-mob-party ny27-no-fire"
+                className="wmh-mob-party"
                 style={{ left: '27px', top: `${partyTop}px`, width: '283px' }}
               >
                 <button type="button" onClick={handlers.onCreateParty}>
@@ -535,13 +489,6 @@ const CSS = `
 .wmh-banner{text-align:center;padding-top:11px;color:#fff}
 .wmh-banner-title{font-weight:700;font-size:23px;line-height:30px}
 .wmh-banner-sub{font-weight:500;font-size:15px}
-.wmh-ny-daily{position:absolute;width:204px;padding:5px 8px 6px;border-radius:10px;background:linear-gradient(180deg,#fffaf0,#f7e4b5);border:1.5px solid #d49a3a;color:#3d2606;text-align:center;box-shadow:0 4px 10px rgba(8,28,58,.26);z-index:4;pointer-events:none;line-height:1.15}
-.wmh-ny-daily strong{display:block;font-size:9.8px;font-weight:900;letter-spacing:.04em}
-.wmh-ny-daily small{display:block;font-size:8.2px;font-weight:700;color:#6e4b16;margin-top:1px}
-.wmh-ny-goal{position:absolute;padding:9px 14px;border-radius:16px;background:linear-gradient(180deg,#fffdf6,#f9ebc6);border:2px solid #e0a94b;color:#1f2f46;box-shadow:0 6px 16px rgba(6,28,58,.28);z-index:5}
-.wmh-ny-goal-h{font-size:13.5px;font-weight:900;color:#123863;margin-bottom:4px}
-.wmh-ny-goal-r{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;line-height:19px;color:#334155}
-.wmh-ny-goal-r b{color:#0c3e62;font-weight:800;font-variant-numeric:tabular-nums}
 .wmh-mob{display:none}
 @media (max-width:700px){
   .wmh-root{height:auto;min-height:100dvh;padding:0;background:linear-gradient(180deg,#1a8ee2 0%,#1a8ee2 35%,#3f9a4c 100%);overflow-x:hidden;overflow-y:visible}

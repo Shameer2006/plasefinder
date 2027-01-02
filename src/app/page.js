@@ -1,5 +1,5 @@
 'use client';
-import { useState, useEffect, useRef, useCallback, useSyncExternalStore } from 'react';
+import { useState, useEffect, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useAuth } from '@/lib/AuthContext';
@@ -20,15 +20,6 @@ import { prefetchLocations } from '@/lib/locationManager';
 import HomeEducationalSection from './components/HomeEducationalSection';
 import StreetTV from './components/streetsnap/StreetTV';
 import { SiteFooter } from './components/SiteShell';
-import { isNewYearChallengeActive } from '@/lib/newYear2027';
-
-const subscribeToNewYearChallenge = (notify) => {
-  const timer = setInterval(notify, 60000);
-  return () => clearInterval(timer);
-};
-const getNewYearChallengeSnapshot = () => isNewYearChallengeActive();
-const getNewYearChallengeServerSnapshot = () => false;
-
 const Game = dynamic(() => import('./components/Game'), { ssr: false, loading: () => <Spinner text="Loading game..." /> });
 const FlagGame = dynamic(() => import('./components/FlagGame'), { ssr: false, loading: () => <Spinner text="Loading game..." /> });
 const OutlineGame = dynamic(() => import('./components/OutlineGame'), { ssr: false, loading: () => <Spinner text="Loading game..." /> });
@@ -43,7 +34,7 @@ const LoginRequiredModal = dynamic(() => import('./components/LoginRequiredModal
 export default function Home() {
   const { user, userProfile, setUserProfile, loading, loginWithGoogle, logout } = useAuth();
   const {
-    gameState, setGameState, setDifficulty, setGameMode, setIsDailyChallenge, setIsNewYearChallenge,
+    gameState, setGameState, setDifficulty, setGameMode, setIsDailyChallenge,
     soundEnabled, setSoundEnabled, initSounds, units, setUnits, mapType, setMapType,
     emotesEnabled, setEmotesEnabled, showDailyRewardOverlay, setShowDailyRewardOverlay
   } = useGameStore();
@@ -78,11 +69,6 @@ export default function Home() {
   }, [showNotifications]);
   const [streak, setStreak] = useState(0);
   const [playedToday, setPlayedToday] = useState(false);
-  const newYearChallengeAvailable = useSyncExternalStore(
-    subscribeToNewYearChallenge,
-    getNewYearChallengeSnapshot,
-    getNewYearChallengeServerSnapshot
-  );
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [matchFoundData, setMatchFoundData] = useState(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -459,17 +445,15 @@ export default function Home() {
     return <div className="game-area"><Game /></div>;
   }
 
-  const handleStart = (mode, { dailyChallenge = false, newYearChallenge = false } = {}) => {
+  const handleStart = (mode, { dailyChallenge = false } = {}) => {
     setGameMode('CLASSIC');
     setDifficulty(mode);
     setIsDailyChallenge(dailyChallenge);
-    setIsNewYearChallenge(newYearChallenge);
     setGameState('LOADING');
   };
 
   const handleEndlessMode = (mode) => {
     setIsDailyChallenge(false);
-    setIsNewYearChallenge(false);
     setGameMode('ENDLESS');
     useGameStore.getState().setCurrentEndlessStreak(0);
     useGameStore.getState().setMaxRounds(Infinity);
@@ -640,8 +624,7 @@ export default function Home() {
     setPlayedToday(true);
     await updateDailyChallengeStreak(userProfile.uid, newStreak, today);
 
-    const newYearChallenge = isNewYearChallengeActive();
-    handleStart('HARD', { dailyChallenge: true, newYearChallenge });
+    handleStart('HARD', { dailyChallenge: true });
   };
 
   return (
@@ -975,7 +958,6 @@ export default function Home() {
             playedToday={playedToday}
             streak={streak}
             isQueuing={isQueuing}
-            newYearChallengeAvailable={newYearChallengeAvailable}
             onSettings={() => setShowSettings(true)}
             stats={{
               gamesPlayed: statsMounted ? Math.max(userProfile?.gamesPlayed || 0, storeHistoryLen) : 0,
